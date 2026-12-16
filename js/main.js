@@ -1,7 +1,20 @@
 const modal = document.getElementById("projectModal");
 const closeModalBtn = document.getElementById("closeModalBtn");
-const cards = document.querySelectorAll(".project-card");
+const projectCards = document.querySelectorAll(".project-card");
+const allCards = document.querySelectorAll(".card");
 
+// 1. Stagger index + Raycast/Linear cursor-tracking radial spotlight
+allCards.forEach((card, index) => {
+    card.style.setProperty("--stagger", index);
+
+    card.addEventListener("pointermove", (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
+        card.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
+    });
+});
+
+// 2. Quick-Preview Modal & Hash Sync
 function openCardModal(card) {
     document.getElementById("modalTitle").textContent = card.dataset.title;
     document.getElementById("modalTags").textContent = card.dataset.tags;
@@ -28,19 +41,27 @@ function closeCardModal() {
     history.replaceState(null, "", window.location.pathname);
 }
 
-cards.forEach((card) => {
+projectCards.forEach((card) => {
     card.addEventListener("click", () => openCardModal(card));
 });
 
-closeModalBtn.addEventListener("click", closeCardModal);
-modal.addEventListener("click", (e) => {
-    if (e.target === modal) closeCardModal();
-});
+if (closeModalBtn) {
+    closeModalBtn.addEventListener("click", closeCardModal);
+}
+
+if (modal) {
+    modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeCardModal();
+    });
+}
+
 document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && modal.classList.contains("open")) closeCardModal();
+    if (e.key === "Escape" && modal && modal.classList.contains("open")) {
+        closeCardModal();
+    }
 });
 
-// Support direct hash links (e.g., DanielSSLee.github.io/#cmms)
+// Open modal directly if loaded with a matching hash (e.g., /#cmms)
 window.addEventListener("DOMContentLoaded", () => {
     const hash = window.location.hash.replace("#", "");
     if (hash) {
@@ -49,13 +70,15 @@ window.addEventListener("DOMContentLoaded", () => {
     }
 });
 
-// Copy email button
+// 3. Tactile Copy Email Button
 const copyBtn = document.getElementById("copyEmailBtn");
 if (copyBtn) {
     copyBtn.addEventListener("click", async () => {
         await navigator.clipboard.writeText(copyBtn.dataset.email);
         const original = copyBtn.textContent;
-        copyBtn.textContent = "Copied!";
-        setTimeout(() => (copyBtn.textContent = original), 1800);
+        copyBtn.textContent = "Copied ✓";
+        setTimeout(() => {
+            copyBtn.textContent = original;
+        }, 1800);
     });
 }
