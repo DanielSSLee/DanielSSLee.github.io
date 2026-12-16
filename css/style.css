@@ -13,7 +13,7 @@
     /* Typography */
     --text-primary: #f4f4f5;
     --text-secondary: #a1a1aa;
-    --text-muted: #71717a;
+    --text-muted: #8b8b96;
 
     /* Accent & Semantic */
     --accent-primary: #38bdf8;
@@ -82,7 +82,8 @@ body::before {
     align-items: center;
     gap: 0.45rem;
     font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.75rem;
+    font-size: 0.78rem;
+    font-weight: 500;
     color: var(--text-secondary);
     background: var(--bg-surface);
     border: 1px solid var(--border-subtle);
@@ -236,8 +237,8 @@ body::before {
 
 .expand-hint {
     font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.75rem;
-    color: var(--text-muted);
+    font-size: 0.78rem;
+    color: var(--text-secondary);
     transition: color 150ms ease, transform 150ms ease;
 }
 
@@ -255,8 +256,8 @@ body::before {
 
 .tech-line {
     font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.79rem;
-    color: var(--text-muted);
+    font-size: 0.82rem;
+    color: var(--text-secondary);
     margin-bottom: 0.85rem;
 }
 
