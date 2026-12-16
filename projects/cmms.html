@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Projects &amp; Hardware Deep-Dive — Seung Sik Lee</title>
+    <link rel="stylesheet" href="../css/style.css" />
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="nav-brand">
+            <a href="../index.html" class="brand-name">← Back to Overview</a>
+        </div>
+        <nav class="nav-links">
+            <a href="#cmms">CMMS</a>
+            <a href="#vision">Vision</a>
+            <a href="#bot">Pi 5 Bot</a>
+            <a href="#hardware">Hardware</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <article class="card span-3" id="cmms" style="margin-bottom: 1.5rem;">
+            <span class="card-label">Backend &amp; Factory Systems</span>
+            <h1 style="margin: 0.4rem 0;">CMMS Platform &amp; Factory Operations</h1>
+            <p class="tech-line">FastAPI • SQLAlchemy • PostgreSQL • Docker Compose • MQTT</p>
+            <p class="card-desc" style="margin-bottom: 1rem;">
+                Full-stack maintenance management platform built to track equipment health, work orders, and floor-level
+                scanning events in real time.
+            </p>
+            <ul class="modal-bullets">
+                <li><strong>Scanner Architecture:</strong> Transitioned floor stations from legacy serial/UART scanners
+                    to USB/Ethernet scanners for reliable local configuration and direct CMMS ingestion.</li>
+                <li><strong>Data Layer:</strong> PostgreSQL relational schema managed through SQLAlchemy models and
+                    FastAPI REST endpoints.</li>
+                <li><strong>Deployment:</strong> Multi-container Docker Compose stack with MQTT broker integration for
+                    floor telemetry.</li>
+            </ul>
+        </article>
+
+        <article class="card span-3" id="vision" style="margin-bottom: 1.5rem;">
+            <span class="card-label">Computer Vision</span>
+            <h2 style="margin: 0.4rem 0;">Conveyor Optical Inspection System</h2>
+            <p class="tech-line">Python • OpenCV • Sony ZV-E10</p>
+            <p class="card-desc">
+                Captures backlit panels on a moving conveyor belt, normalizes frame orientation, calibrates
+                pixel-to-distance scale against physical reference markers, and flags out-of-spec sub-panel gaps.
+            </p>
+        </article>
+
+        <article class="card span-3" id="bot" style="margin-bottom: 1.5rem;">
+            <span class="card-label">Linux &amp; Automation</span>
+            <h2 style="margin: 0.4rem 0;">Discord Server Automation on Raspberry Pi 5</h2>
+            <p class="tech-line">Python • Discord API • Linux (dapeberrypi)</p>
+            <p class="card-desc">
+                Self-hosted Discord bot maintained via Git over SSH on a Raspberry Pi 5 node, handling channel
+                automation and scheduled tasks.
+            </p>
+        </article>
+
+        <article class="card span-3" id="hardware">
+            <span class="card-label">Hardware &amp; Fabrication</span>
+            <h2 style="margin: 0.4rem 0;">3D Printing, Mechanical Keyboards &amp; Workstation</h2>
+            <p class="tech-line">Prusa XL • Bambu X1E • Custom Mechanical Keyboards</p>
+            <p class="card-desc">
+                Functional PETG prototyping with water-soluble PVA supports on Prusa XL and Bambu X1E printers, custom
+                mechanical keyboard tuning, and desktop PC hardware optimization.
+            </p>
+        </article>
+    </main>
+</body>
+
+</html>
