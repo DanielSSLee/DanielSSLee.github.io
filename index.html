@@ -5,7 +5,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Seung Sik Lee — Computer Engineer</title>
-    <link rel="stylesheet" href="css/style.css?v=2" />
+    <link rel="stylesheet" href="css/style.css?v=3" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -21,7 +21,7 @@
         </div>
         <nav class="nav-links">
             <a href="#projects">Projects</a>
-            <a href="#hardware">Hardware</a>
+            <a href="#hobbies">Hobbies</a>
             <a href="#stack">Stack</a>
             <a href="https://github.com/DanielSSLee" target="_blank" rel="noopener">GitHub ↗</a>
         </nav>
@@ -33,9 +33,9 @@
             <section class="card hero-card span-3">
                 <div class="hero-content">
                     <p class="eyebrow">CIM (Computer-Integrated Manufacturing) Engineer @ US Modules</p>
-                    <h1>Seung Sik Lee — Building factory systems, computer vision &amp; self-hosted tools.</h1>
+                    <h1>Seung Sik Lee — Building factory systems, self-hosted tools &amp; automation.</h1>
                     <p class="subtitle">
-                        Developing self-hosted CMMS platforms, conveyor optical inspection pipelines, and Linux/hardware
+                        Developing self-hosted CMMS platforms, quantitative trading tools, and Linux/hardware
                         automation.
                     </p>
                     <div class="hero-actions">
@@ -71,22 +71,46 @@
                 </div>
             </article>
 
-            <!-- PROJECT 2: COMPUTER VISION (Span 1) -->
-            <article class="card project-card span-1" data-modal-id="vision"
-                data-title="Conveyor Computer Vision Inspection" data-tags="Python • OpenCV • Sony ZV-E10"
-                data-summary="Optical inspection prototype for backlit manufacturing panels on a moving conveyor line. Calibrates pixel-to-millimeter tolerances using reference markers and validates sub-panel alignment."
-                data-bullets="Automated frame orientation alignment and backlit edge detection|Physical ruler pixel-to-distance calibration for sub-panel gap verification|Tested across laptop webcam and Sony ZV-E10 optical feeds"
-                data-page="projects/cmms.html#vision" data-repo="https://github.com/DanielSSLee">
+            <!-- MUHAN MAESU TRADING APP (Span 1) -->
+            <article class="card project-card span-1" id="muhan-maesu" data-modal-id="muhan-maesu"
+                data-title="Muhan Maesu (무한매수)" data-tags="Live App • Render • Quantitative Trading"
+                data-summary="Interactive web app for Muhan Maesu strategy tracking and position management, embedded directly inside this preview modal."
+                data-bullets="Opens inside the modal so you stay on DanielSSLee.github.io|Includes a Reload button in the embed bar and a direct external link below|First load on Render may take a few seconds to wake if idle"
+                data-embed="https://muhan-maesu.onrender.com/" data-page="https://muhan-maesu.onrender.com/"
+                data-repo="https://github.com/DanielSSLee">
                 <div class="card-header">
-                    <span class="card-label">Computer Vision</span>
+                    <span class="card-label">Live App</span>
                     <span class="expand-hint">Quick View ⤢</span>
                 </div>
-                <h2>Conveyor Optical Inspection</h2>
-                <p class="tech-line">OpenCV • Python • Sony ZV-E10</p>
+                <h2>Muhan Maesu</h2>
+                <p class="tech-line">무한매수 • Render • Embedded View</p>
                 <p class="card-desc">
-                    Automated backlit panel alignment and pixel-to-distance gap tolerance verification on live conveyor
-                    feeds.
+                    Interactive Muhan Maesu app hosted on Render and viewable inside the site modal.
                 </p>
+            </article>
+
+            <!-- HOBBIES & DESK SETUP (Span 2) -->
+            <article class="card project-card span-2" id="hobbies" data-modal-id="hobbies"
+                data-title="Hobbies & Desk Setup"
+                data-tags="PC Rig • Venom60HE RGB • Creality SPARKX i8 • Ultralight Mice"
+                data-summary="Personal desk setup and hardware hobbies — custom Hall Effect keyboard tuning, ultralight mouse collecting, high-refresh PC building, and multicolor 3D printing."
+                data-bullets="PC Rig: AMD Ryzen 7 9800X3D, NVIDIA RTX 5080, 64GB DDR5|Keyboard: Custom Geonworks Venom60HE RGB (60% Hall Effect, 8KHz polling, Rapid Trigger)|3D Printer: Creality SPARKX i8 (QuarTeks 4-color hotend — currently shipping)|Mouse Rotation: Pulsar X2F CrazyLight (29g), Finalmouse SLX Achilles — Son of Peleus (38g), WLmouse Beast X Mini Sky Blue & Pink (34g)"
+                data-page="projects/cmms.html#hobbies" data-repo="https://github.com/DanielSSLee">
+                <div class="card-header">
+                    <span class="card-label">Hobbies &amp; Setup</span>
+                    <span class="expand-hint">Quick View ⤢</span>
+                </div>
+                <h2>Desk Setup, Custom Gear &amp; 3D Printing</h2>
+                <p class="tech-line">9800X3D • RTX 5080 • Venom60HE RGB • SPARKX i8</p>
+                <p class="card-desc">
+                    Personal workstation, custom Hall Effect keyboard tuning, ultralight gaming mice, and incoming
+                    multicolor 3D printing.
+                </p>
+                <div class="mini-metrics">
+                    <div class="metric"><span>PC Rig</span><strong>9800X3D • RTX 5080 • 64GB</strong></div>
+                    <div class="metric"><span>Keyboard</span><strong>Venom60HE RGB</strong></div>
+                    <div class="metric"><span>3D Printer</span><strong>Creality SPARKX i8 · Shipping</strong></div>
+                </div>
             </article>
 
             <!-- PROJECT 3: DISCORD BOT & PI 5 (Span 1) -->
@@ -106,41 +130,124 @@
                 </p>
             </article>
 
-            <!-- HARDWARE LAB (Span 1) -->
-            <article class="card project-card span-1" id="hardware" data-modal-id="hardware"
-                data-title="Hardware Lab & Custom Builds" data-tags="3D Printing • Mechanical Keyboards • Custom PC"
-                data-summary="Hands-on hardware prototyping and personal workstation engineering—from multi-tool additive manufacturing to custom tactile/silent mechanical keyboards."
-                data-bullets="Additive Manufacturing: Prusa XL & Bambu X1E printing PETG with water-soluble PVA supports|Keyboards: Custom builds with Swagkeys Knight v4 stabilizers, TTC Silent Frozen v2, and ZealPC switches|Workstation: Ryzen 7 9800X3D, RTX 5070 Ti, 64GB DDR5, 360Hz OLED"
-                data-page="projects/cmms.html#hardware" data-repo="https://github.com/DanielSSLee">
+            <!-- MOUSE ROTATION: SHAPE & SPEC LAB (Span 2) -->
+            <section class="card mouse-lab-card span-2" id="mice">
                 <div class="card-header">
-                    <span class="card-label">Hardware</span>
-                    <span class="expand-hint">Quick View ⤢</span>
+                    <span class="card-label">Mouse Rotation • EloShapes Scale</span>
+                    <a class="expand-hint mouse-db-link" href="https://www.eloshapes.com/mouse/compare" target="_blank"
+                        rel="noopener">EloShapes DB ↗</a>
                 </div>
-                <h2>Hardware &amp; Fabrication Lab</h2>
-                <p class="tech-line">Prusa XL • Bambu X1E • Custom Keebs</p>
-                <p class="card-desc">
-                    Multi-material PETG/PVA 3D printing, custom mechanical keyboard builds, and high-refresh workstation
-                    tuning.
-                </p>
-            </article>
+                <h2>Ultralight Mouse Shape Comparator</h2>
 
-            <!-- MUHAN MAESU TRADING APP (Span 1) -->
-            <article class="card project-card span-1" id="muhan-maesu" data-modal-id="muhan-maesu"
-                data-title="Muhan Maesu (무한매수)" data-tags="Live App • Render • Quantitative Trading"
-                data-summary="Interactive web app for Muhan Maesu strategy tracking and position management, embedded directly inside this preview modal."
-                data-bullets="Opens inside the modal so you stay on DanielSSLee.github.io|Includes a Reload button in the embed bar and a direct external link below|First load on Render may take a few seconds to wake if idle"
-                data-embed="https://muhan-maesu.onrender.com/" data-page="https://muhan-maesu.onrender.com/"
-                data-repo="https://github.com/DanielSSLee">
-                <div class="card-header">
-                    <span class="card-label">Live App</span>
-                    <span class="expand-hint">Quick View ⤢</span>
+                <div class="mouse-toggles" role="group" aria-label="Toggle mouse outlines">
+                    <button type="button" class="mouse-chip active" data-mouse-toggle="x2f" aria-pressed="true">
+                        <span class="mouse-swatch swatch-x2f"></span>
+                        Pulsar X2F CL <span class="chip-weight">29g</span>
+                    </button>
+                    <button type="button" class="mouse-chip active" data-mouse-toggle="achilles" aria-pressed="true">
+                        <span class="mouse-swatch swatch-achilles"></span>
+                        SLX Achilles (Peleus) <span class="chip-weight">38g</span>
+                    </button>
+                    <button type="button" class="mouse-chip active" data-mouse-toggle="beastx" aria-pressed="true">
+                        <span class="mouse-swatch swatch-beastx"></span>
+                        Beast X Mini · Sky/Pink <span class="chip-weight">34g</span>
+                    </button>
                 </div>
-                <h2>Muhan Maesu</h2>
-                <p class="tech-line">무한매수 • Render • Embedded View</p>
-                <p class="card-desc">
-                    Interactive Muhan Maesu app hosted on Render and viewable inside the site modal.
-                </p>
-            </article>
+
+                <div class="mouse-stage">
+                    <div class="mouse-viewport">
+                        <span class="mouse-viewport-label">Top-Down • 1:1 mm</span>
+                        <svg class="mouse-svg" viewBox="0 0 160 150" role="img"
+                            aria-label="Top-down millimeter scale outline comparison of Pulsar X2F CL, Finalmouse SLX Achilles, and WLmouse Beast X Mini">
+                            <defs>
+                                <pattern id="gridTop" width="10" height="10" patternUnits="userSpaceOnUse">
+                                    <path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.045)"
+                                        stroke-width="0.6" />
+                                </pattern>
+                            </defs>
+                            <rect width="160" height="150" fill="url(#gridTop)" rx="8" />
+                            <line x1="80" y1="6" x2="80" y2="144" stroke="rgba(255,255,255,0.07)"
+                                stroke-dasharray="2 3" stroke-width="0.6" />
+
+                            <!-- Finalmouse SLX Achilles (Peleus): 124.8 x 58.9 mm -->
+                            <g class="mouse-shape" data-mouse="achilles">
+                                <path
+                                    d="M 80 12 C 94 12, 105.5 19, 107.2 35 C 108.4 47, 106.6 58, 107.0 70 C 107.6 84, 109.45 94, 109.45 106 C 109.45 125, 97 136.8, 80 136.8 C 63 136.8, 50.55 125, 50.55 106 C 50.55 94, 52.4 84, 53.0 70 C 53.4 58, 51.6 47, 52.8 35 C 54.5 19, 66 12, 80 12 Z" />
+                                <rect x="78" y="23" width="4" height="12" rx="2" class="mouse-detail" />
+                            </g>
+
+                            <!-- WLmouse Beast X Mini (Sky Blue & Pink): 116.0 x 58.0 mm -->
+                            <g class="mouse-shape" data-mouse="beastx">
+                                <path
+                                    d="M 80 12 C 93 12, 104 19, 106.2 34 C 107.2 46, 106.0 56, 106.6 68 C 107.4 81, 109.0 91, 109.0 101 C 109.0 117.5, 96.5 128, 80 128 C 63.5 128, 51.0 117.5, 51.0 101 C 51.0 91, 52.6 81, 53.4 68 C 54.0 56, 52.8 46, 53.8 34 C 56 19, 67 12, 80 12 Z" />
+                                <path d="M 65 92 L 73 84 L 77 95 Z M 95 92 L 87 84 L 83 95 Z M 74 108 L 80 101 L 86 108 L 80 116 Z"
+                                    class="mouse-accent-cutout" />
+                            </g>
+
+                            <!-- Pulsar X2F CrazyLight (CL): 87.5 x 61.1 mm (truncated fingertip) -->
+                            <g class="mouse-shape" data-mouse="x2f">
+                                <path
+                                    d="M 80 12 C 95 12, 107.2 19, 109.2 35 C 110.55 48, 110.55 68, 109.6 86 C 109.0 94.5, 104.5 99.5, 97 99.5 L 63 99.5 C 55.5 99.5, 51.0 94.5, 50.4 86 C 49.45 68, 49.45 48, 50.8 35 C 52.8 19, 65 12, 80 12 Z" />
+                                <rect x="78" y="21" width="4" height="11" rx="2" class="mouse-detail" />
+                            </g>
+                        </svg>
+                    </div>
+
+                    <div class="mouse-viewport">
+                        <span class="mouse-viewport-label">Side Profile • 1:1 mm</span>
+                        <svg class="mouse-svg" viewBox="0 0 160 72" role="img"
+                            aria-label="Side profile millimeter scale outline comparison of Pulsar X2F CL, Finalmouse SLX Achilles, and WLmouse Beast X Mini">
+                            <defs>
+                                <pattern id="gridSide" width="10" height="10" patternUnits="userSpaceOnUse">
+                                    <path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.045)"
+                                        stroke-width="0.6" />
+                                </pattern>
+                            </defs>
+                            <rect width="160" height="72" fill="url(#gridSide)" rx="8" />
+                            <line x1="10" y1="60" x2="152" y2="60" stroke="rgba(255,255,255,0.14)"
+                                stroke-width="0.7" />
+
+                            <!-- Finalmouse SLX Achilles: L=124.8, H=39.5 (x: 19.2..144, peak y: 20.5) -->
+                            <g class="mouse-shape" data-mouse="achilles">
+                                <path
+                                    d="M 19.2 58 C 20 43, 36 22.5, 71 20.5 C 94 19.4, 118 31, 141.5 47.5 C 143.5 49, 144 53, 144 58.5 C 144 59.5, 143 60, 141.5 60 L 22 60 C 20.2 60, 19.2 59.2, 19.2 58 Z" />
+                            </g>
+
+                            <!-- WLmouse Beast X Mini: L=116.0, H=35.0 (x: 28.0..144, peak y: 25.0) -->
+                            <g class="mouse-shape" data-mouse="beastx">
+                                <path
+                                    d="M 28.0 58 C 30 44, 48 26.5, 81 25.0 C 103 24.0, 123 34, 141.5 48.5 C 143.5 50, 144 53.5, 144 58.5 C 144 59.5, 143 60, 141.5 60 L 30.5 60 C 28.8 60, 28.0 59.2, 28.0 58 Z" />
+                                <path d="M 52 43 L 64 36 L 68 44 Z M 73 41 L 84 35 L 88 43 Z"
+                                    class="mouse-accent-cutout" />
+                            </g>
+
+                            <!-- Pulsar X2F CrazyLight: L=87.5, H=31.6 (x: 56.5..144, peak y: 28.4) -->
+                            <g class="mouse-shape" data-mouse="x2f">
+                                <path
+                                    d="M 56.5 58 C 56.8 43, 62 30.5, 85 28.4 C 105 26.8, 124 35.5, 141.5 49 C 143.5 50.5, 144 54, 144 58.5 C 144 59.5, 143 60, 141.5 60 L 59 60 C 57.4 60, 56.5 59.2, 56.5 58 Z" />
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="mouse-specs">
+                    <div class="mouse-spec-item" data-mouse-spec="x2f">
+                        <span class="spec-name"><i class="mouse-swatch swatch-x2f"></i> Pulsar X2F CL</span>
+                        <strong>87.5 × 61.1 × 31.6 mm</strong>
+                        <span class="spec-meta">29g • Fingertip • XS-2 8K</span>
+                    </div>
+                    <div class="mouse-spec-item" data-mouse-spec="achilles">
+                        <span class="spec-name"><i class="mouse-swatch swatch-achilles"></i> SLX Achilles (Peleus)</span>
+                        <strong>124.8 × 58.9 × 39.5 mm</strong>
+                        <span class="spec-meta">38g • Carbon • TMR-DS 8K</span>
+                    </div>
+                    <div class="mouse-spec-item" data-mouse-spec="beastx">
+                        <span class="spec-name"><i class="mouse-swatch swatch-beastx"></i> Beast X Mini (Sky/Pink)</span>
+                        <strong>116.0 × 58.0 × 35.0 mm</strong>
+                        <span class="spec-meta">34g • Magnesium • 8K</span>
+                    </div>
+                </div>
+            </section>
 
             <!-- TECH STACK & LINKS (Span 1) -->
             <section class="card stack-card span-1" id="stack">
@@ -199,7 +306,7 @@
         </div>
     </div>
 
-    <script src="js/main.js?v=2"></script>
+    <script src="js/main.js?v=3"></script>
 </body>
 
 </html>

@@ -146,3 +146,66 @@ if (copyBtn) {
         }, 1800);
     });
 }
+
+// 4. Interactive Mouse Shape Comparator
+const mouseLabCard = document.querySelector(".mouse-lab-card");
+if (mouseLabCard) {
+    const chips = mouseLabCard.querySelectorAll(".mouse-chip[data-mouse-toggle]");
+    const specItems = mouseLabCard.querySelectorAll(".mouse-spec-item[data-mouse-spec]");
+    const activeMice = new Set(["x2f", "achilles", "beastx"]);
+
+    function syncMouseComparator() {
+        chips.forEach((chip) => {
+            const id = chip.dataset.mouseToggle;
+            const isActive = activeMice.has(id);
+            chip.classList.toggle("active", isActive);
+            chip.setAttribute("aria-pressed", String(isActive));
+        });
+
+        mouseLabCard.querySelectorAll(".mouse-shape[data-mouse]").forEach((shape) => {
+            shape.classList.toggle("is-hidden", !activeMice.has(shape.dataset.mouse));
+        });
+
+        specItems.forEach((item) => {
+            item.classList.toggle("is-dimmed", !activeMice.has(item.dataset.mouseSpec));
+        });
+
+        if (mouseLabCard.dataset.highlight && !activeMice.has(mouseLabCard.dataset.highlight)) {
+            delete mouseLabCard.dataset.highlight;
+        }
+    }
+
+    chips.forEach((chip) => {
+        const id = chip.dataset.mouseToggle;
+        chip.addEventListener("click", () => {
+            if (activeMice.has(id) && activeMice.size === 1) return;
+            if (activeMice.has(id)) {
+                activeMice.delete(id);
+            } else {
+                activeMice.add(id);
+            }
+            syncMouseComparator();
+        });
+
+        const setHighlight = () => {
+            if (activeMice.has(id)) mouseLabCard.dataset.highlight = id;
+        };
+        const clearHighlight = () => {
+            if (mouseLabCard.dataset.highlight === id) delete mouseLabCard.dataset.highlight;
+        };
+        chip.addEventListener("pointerenter", setHighlight);
+        chip.addEventListener("focus", setHighlight);
+        chip.addEventListener("pointerleave", clearHighlight);
+        chip.addEventListener("blur", clearHighlight);
+    });
+
+    specItems.forEach((item) => {
+        const id = item.dataset.mouseSpec;
+        item.addEventListener("pointerenter", () => {
+            if (activeMice.has(id)) mouseLabCard.dataset.highlight = id;
+        });
+        item.addEventListener("pointerleave", () => {
+            if (mouseLabCard.dataset.highlight === id) delete mouseLabCard.dataset.highlight;
+        });
+    });
+}
