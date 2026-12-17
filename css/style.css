@@ -774,7 +774,8 @@ body::before {
 }
 
 .swatch-xlite {
-    background: #71717a;
+    background: #f4f4f5;
+    box-shadow: 0 0 8px rgba(244, 244, 245, 0.35);
 }
 
 .swatch-nezuko {
