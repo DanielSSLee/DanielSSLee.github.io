@@ -841,3 +841,10 @@ body::before {
         grid-template-columns: 1fr;
     }
 }
+
+.section-anchor {
+    height: 0;
+    margin-bottom: -1rem;
+    /* cancels the grid gap above the row */
+    scroll-margin-top: 1.5rem;
+}

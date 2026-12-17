@@ -5,7 +5,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Seung Sik Lee — Computer Engineer</title>
-    <link rel="stylesheet" href="css/style.css?v=7" />
+    <link rel="stylesheet" href="css/style.css?v=8" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -32,11 +32,10 @@
             <!-- HERO TILE (Full Width) -->
             <section class="card hero-card span-3">
                 <div class="hero-content">
-                    <p class="eyebrow">CIM (Computer-Integrated Manufacturing) Engineer @ US Modules</p>
-                    <h1>Seung Sik Lee — Building factory systems, self-hosted tools &amp; automation.</h1>
+                    <p class="eyebrow">CIM Engineer @ US Modules</p>
+                    <h1>Seung Sik Lee — CMMS systems, hardware automation, and side builds.</h1>
                     <p class="subtitle">
-                        Developing self-hosted CMMS platforms, quantitative trading tools, and Linux/hardware
-                        automation.
+                        Self-hosted factory tools, quantitative trading apps, and Linux/hardware tinkering.
                     </p>
                     <div class="hero-actions">
                         <a href="#projects" class="btn btn-primary">Explore Work</a>
@@ -47,11 +46,14 @@
                 </div>
             </section>
 
+            <!-- Anchor target so Explore Work lands cleanly above the project cards -->
+            <div id="projects" class="section-anchor span-3" aria-hidden="true"></div>
+
             <!-- PROJECT 1: CMMS (Span 2) -->
-            <article class="card project-card span-2" id="projects" data-modal-id="cmms"
+            <article class="card project-card span-2" data-modal-id="cmms"
                 data-title="CMMS Platform & Factory Operations"
                 data-tags="FastAPI • SQLAlchemy • PostgreSQL • MQTT • Docker"
-                data-summary="Self-hosted Computerized Maintenance Management System built for live factory floor operations. Integrates USB/Ethernet barcode scanners, asset tracking, preventive maintenance scheduling, and real-time MQTT telemetry."
+                data-summary="Self-hosted CMMS for US Modules—tracking equipment, work orders, and floor scans with FastAPI, PostgreSQL, and MQTT."
                 data-bullets="Designed relational schema in PostgreSQL with SQLAlchemy ORM|Migrated floor workflows from serial/UART to USB/Ethernet barcode scanners|Containerized deployment via Docker Compose for zero-downtime updates"
                 data-page="projects/cmms.html" data-repo="https://github.com/DanielSSLee">
                 <div class="card-header">
@@ -61,8 +63,8 @@
                 <h2>CMMS Platform &amp; Factory Operations</h2>
                 <p class="tech-line">FastAPI • SQLAlchemy • PostgreSQL • MQTT</p>
                 <p class="card-desc">
-                    Self-hosted maintenance management platform integrating factory-floor barcode scanners, real-time
-                    asset logs, and automated work orders.
+                    Self-hosted CMMS for US Modules—tracking equipment, work orders, and floor scans with FastAPI,
+                    PostgreSQL, and MQTT.
                 </p>
                 <div class="mini-metrics">
                     <div class="metric"><span>Backend</span><strong>FastAPI / Python</strong></div>
@@ -74,7 +76,7 @@
             <!-- MUHAN MAESU TRADING APP (Span 1) -->
             <article class="card project-card span-1" id="muhan-maesu" data-modal-id="muhan-maesu"
                 data-title="Muhan Maesu (무한매수)" data-tags="Live App • Render • Quantitative Trading"
-                data-summary="Interactive web app for Muhan Maesu strategy tracking and position management, embedded directly inside this preview modal."
+                data-summary="Position and strategy tracker for 무한매수 (Muhan Maesu), hosted on Render and openable right inside this modal."
                 data-bullets="Opens inside the modal so you stay on DanielSSLee.github.io|Includes a Reload button in the embed bar and a direct external link below|First load on Render may take a few seconds to wake if idle"
                 data-embed="https://muhan-maesu.onrender.com/" data-page="https://muhan-maesu.onrender.com/"
                 data-repo="https://github.com/DanielSSLee">
@@ -85,7 +87,7 @@
                 <h2>Muhan Maesu</h2>
                 <p class="tech-line">무한매수 • Render • Embedded View</p>
                 <p class="card-desc">
-                    Interactive Muhan Maesu app hosted on Render and viewable inside the site modal.
+                    Position and strategy tracker for 무한매수, hosted on Render and openable right inside this modal.
                 </p>
             </article>
 
@@ -116,7 +118,7 @@
             <!-- PROJECT 3: DISCORD BOT & PI 5 (Span 1) -->
             <article class="card project-card span-1" data-modal-id="bot" data-title="Discord Automation & Linux Server"
                 data-tags="Python • Discord API • Raspberry Pi 5 • SSH/Git"
-                data-summary="Custom Discord automation bot deployed via SSH and Git onto a dedicated Raspberry Pi 5 server ('dapeberrypi') for channel management, webhooks, and scheduled tasks."
+                data-summary="Discord bot pushed over Git/SSH to my Raspberry Pi 5 (dapeberrypi) for channel automation and scheduled tasks."
                 data-bullets="Git-driven deployment workflow directly onto Raspberry Pi 5|Automated server channel moderation, notifications, and command handlers|Isolated systemd service supervision with persistent logging"
                 data-page="projects/cmms.html#bot" data-repo="https://github.com/DanielSSLee/discord-bot">
                 <div class="card-header">
@@ -126,7 +128,8 @@
                 <h2>Discord Bot &amp; Pi 5 Node</h2>
                 <p class="tech-line">Python • Raspberry Pi 5 • Linux</p>
                 <p class="card-desc">
-                    Custom Discord automation deployed via Git/SSH on a dedicated Raspberry Pi 5 home server.
+                    Discord bot pushed over Git/SSH to my Raspberry Pi 5 (dapeberrypi) for channel automation and
+                    scheduled tasks.
                 </p>
             </article>
 
@@ -239,7 +242,8 @@
                     <span>Embedded View: muhan-maesu.onrender.com</span>
                     <div class="modal-embed-actions">
                         <button type="button" class="btn btn-secondary btn-sm" id="reloadEmbedBtn">Reload</button>
-                        <button type="button" class="btn btn-secondary btn-sm" id="expandEmbedBtn" aria-pressed="false">Expand</button>
+                        <button type="button" class="btn btn-secondary btn-sm" id="expandEmbedBtn"
+                            aria-pressed="false">Expand</button>
                     </div>
                 </div>
                 <iframe id="modalIframe" title="Muhan Maesu" loading="lazy"
