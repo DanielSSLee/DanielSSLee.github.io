@@ -1,0 +1,366 @@
+.binder-container {
+    max-width: 980px;
+}
+
+.binder-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+}
+
+.binder-title {
+    font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+    font-weight: 650;
+    letter-spacing: -0.025em;
+    margin-top: 0.25rem;
+}
+
+.binder-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.binder-page-indicator {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    min-width: 3.5rem;
+    text-align: center;
+}
+
+.binder-stage {
+    perspective: 1800px;
+}
+
+.binder-cover {
+    position: relative;
+    background: #141418;
+    border: 1px solid var(--border-hover);
+    border-radius: 20px;
+    padding: 1.25rem 1.25rem 1.25rem 2.25rem;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), var(--inner-highlight);
+}
+
+.binder-rings {
+    position: absolute;
+    left: 0.65rem;
+    top: 15%;
+    bottom: 15%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    pointer-events: none;
+}
+
+.binder-rings span {
+    width: 14px;
+    height: 36px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #27272a, #52525b, #18181b);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.binder-page {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    background: #0c0c10;
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 1rem;
+    transform-origin: left center;
+    transition: transform 360ms var(--ease-out-expo), opacity 260ms ease;
+}
+
+.binder-page.flipping-out {
+    transform: rotateY(-18deg) translateX(-14px);
+    opacity: 0;
+}
+
+.binder-page.flipping-in {
+    transform: rotateY(14deg) translateX(14px);
+    opacity: 0;
+}
+
+/* Individual binder pocket sleeve */
+.binder-slot {
+    position: relative;
+    aspect-ratio: 2.5 / 3.5;
+    padding: 6px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    cursor: pointer;
+    overflow: hidden;
+    transition: border-color 160ms ease, transform 160ms ease;
+}
+
+.binder-slot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(125deg,
+            rgba(255, 255, 255, 0.07) 0%,
+            rgba(255, 255, 255, 0) 38%,
+            rgba(255, 255, 255, 0.03) 65%,
+            rgba(255, 255, 255, 0) 100%);
+}
+
+.binder-slot:hover {
+    border-color: rgba(56, 189, 248, 0.45);
+}
+
+.binder-slot:hover .tcg-card {
+    transform: translateY(-4px);
+}
+
+.binder-slot.is-pulled .tcg-card {
+    opacity: 0.15;
+    transform: translateY(-10px);
+}
+
+/* Card surface + holo + texture */
+.tcg-card {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 9px;
+    overflow: hidden;
+    background: linear-gradient(160deg, #1b1b24, #0f0f15);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    transition: transform 220ms var(--ease-out-expo), opacity 180ms ease;
+    --mx: 50%;
+    --my: 50%;
+}
+
+.tcg-card-art {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 0.75rem;
+    position: relative;
+    z-index: 1;
+}
+
+.tcg-card-art img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+
+.tcg-card-placeholder-top,
+.tcg-card-placeholder-bottom {
+    position: relative;
+    z-index: 2;
+}
+
+.tcg-set-tag {
+    display: inline-block;
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-secondary);
+    background: rgba(9, 9, 11, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    padding: 0.15rem 0.45rem;
+}
+
+.tcg-card-name {
+    font-size: 0.85rem;
+    font-weight: 650;
+    line-height: 1.2;
+    color: var(--text-primary);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+}
+
+.tcg-card-num {
+    display: block;
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.68rem;
+    color: var(--text-secondary);
+    margin-top: 0.18rem;
+}
+
+/* Foil palettes */
+.tcg-card[data-foil="gold"] {
+    background: linear-gradient(145deg, #423210 0%, #1c1608 55%, #5c4312 100%);
+    border-color: rgba(250, 204, 21, 0.45);
+}
+
+.tcg-card[data-foil="dark"] {
+    background: linear-gradient(145deg, #1b1726 0%, #09090b 60%, #271a33 100%);
+    border-color: rgba(168, 85, 247, 0.35);
+}
+
+.tcg-card[data-foil="sir"] {
+    background: linear-gradient(145deg, #17202b 0%, #0f1117 55%, #1d2633 100%);
+}
+
+/* Holo shimmer + fine embossed texture */
+.tcg-card-holo {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    opacity: 0.38;
+    mix-blend-mode: color-dodge;
+    background:
+        repeating-linear-gradient(115deg,
+            rgba(255, 0, 128, 0.25) 0%,
+            rgba(255, 210, 0, 0.25) 14%,
+            rgba(0, 255, 190, 0.25) 28%,
+            rgba(56, 189, 248, 0.28) 42%,
+            rgba(168, 85, 247, 0.25) 56%,
+            rgba(255, 0, 128, 0.25) 70%);
+    background-size: 220% 220%;
+    background-position: var(--mx) var(--my);
+    transition: opacity 200ms ease;
+}
+
+.tcg-card[data-foil="gold"] .tcg-card-holo {
+    opacity: 0.48;
+    background:
+        repeating-linear-gradient(125deg,
+            rgba(253, 224, 71, 0.35) 0%,
+            rgba(245, 158, 11, 0.18) 25%,
+            rgba(255, 255, 255, 0.32) 50%,
+            rgba(253, 224, 71, 0.35) 75%);
+    background-size: 220% 220%;
+    background-position: var(--mx) var(--my);
+}
+
+.tcg-card-texture {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+    opacity: 0.18;
+    background-image:
+        repeating-radial-gradient(circle at 50% 50%,
+            rgba(255, 255, 255, 0.22) 0,
+            rgba(255, 255, 255, 0.22) 1px,
+            transparent 1px,
+            transparent 5px);
+}
+
+.tcg-card-glare {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    background: radial-gradient(circle at var(--mx) var(--my),
+            rgba(255, 255, 255, 0.26) 0%,
+            rgba(255, 255, 255, 0.06) 28%,
+            transparent 62%);
+}
+
+.binder-hint {
+    margin-top: 0.9rem;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* Full inspect overlay */
+.inspect-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+}
+
+.inspect-overlay.open {
+    display: flex;
+}
+
+.inspect-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(4, 4, 6, 0.84);
+    backdrop-filter: blur(8px);
+}
+
+.inspect-stage {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 2.25rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 780px;
+}
+
+.inspect-card-wrap {
+    perspective: 1200px;
+}
+
+.inspect-card {
+    width: min(320px, 78vw);
+    aspect-ratio: 2.5 / 3.5;
+    border-radius: 16px;
+    box-shadow: 0 32px 70px rgba(0, 0, 0, 0.72);
+    transform-style: preserve-3d;
+    transition: transform 90ms linear;
+}
+
+.inspect-card .tcg-card-art {
+    padding: 1.15rem;
+}
+
+.inspect-card .tcg-card-name {
+    font-size: 1.25rem;
+}
+
+.inspect-card .tcg-card-num {
+    font-size: 0.82rem;
+}
+
+.inspect-meta {
+    max-width: 280px;
+}
+
+.inspect-meta h2 {
+    margin: 0.35rem 0;
+    font-size: 1.4rem;
+}
+
+.inspect-meta .btn {
+    margin-top: 1rem;
+}
+
+@media (max-width: 640px) {
+    .binder-page {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.65rem;
+        padding: 0.65rem;
+    }
+
+    .binder-cover {
+        padding: 0.75rem 0.75rem 0.75rem 1.75rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .binder-page,
+    .tcg-card,
+    .inspect-card {
+        transition: none;
+    }
+}

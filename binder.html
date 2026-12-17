@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pokémon TCG Binder — Seung Sik Lee</title>
+    <link rel="stylesheet" href="css/style.css?v=8" />
+    <link rel="stylesheet" href="css/binder.css?v=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet" />
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="nav-brand">
+            <a href="index.html" class="brand-name">← Daniel Lee</a>
+            <span class="nav-location">TCG Binder</span>
+        </div>
+        <nav class="nav-links">
+            <a href="index.html#projects">Projects</a>
+            <a href="index.html#hobbies">Hobbies</a>
+            <a href="index.html#stack">Stack</a>
+        </nav>
+    </header>
+
+    <main class="container binder-container">
+        <div class="binder-header">
+            <div>
+                <p class="eyebrow">Personal Collection · 4 Pages · 36 Cards</p>
+                <h1 class="binder-title" id="binderPageTitle">Page 1 — Mega Evolution Grails</h1>
+            </div>
+            <div class="binder-controls">
+                <button type="button" class="btn btn-secondary btn-sm" id="prevPageBtn">← Prev</button>
+                <span class="binder-page-indicator" id="pageIndicator">1 / 4</span>
+                <button type="button" class="btn btn-secondary btn-sm" id="nextPageBtn">Next →</button>
+            </div>
+        </div>
+
+        <div class="binder-stage">
+            <div class="binder-cover">
+                <div class="binder-rings" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                </div>
+                <div class="binder-page" id="binderPage"></div>
+            </div>
+        </div>
+        <p class="binder-hint">Click any card to slide it out of the sleeve and inspect the holo foil.</p>
+    </main>
+
+    <!-- Slide-out 3D inspect overlay -->
+    <div class="inspect-overlay" id="inspectOverlay" aria-hidden="true">
+        <div class="inspect-backdrop" id="inspectBackdrop"></div>
+        <div class="inspect-stage">
+            <div class="inspect-card-wrap" id="inspectCardWrap">
+                <div class="tcg-card inspect-card" id="inspectCard">
+                    <div class="tcg-card-art" id="inspectArt"></div>
+                    <div class="tcg-card-holo"></div>
+                    <div class="tcg-card-texture"></div>
+                    <div class="tcg-card-glare"></div>
+                </div>
+            </div>
+            <div class="inspect-meta">
+                <span class="card-label" id="inspectSet"></span>
+                <h2 id="inspectName"></h2>
+                <p class="tech-line" id="inspectRarity"></p>
+                <button type="button" class="btn btn-secondary btn-sm" id="closeInspectBtn">Put Back in Binder</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/binder.js?v=1"></script>
+</body>
+
+</html>
