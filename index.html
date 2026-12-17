@@ -5,7 +5,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Seung Sik Lee — Computer Engineer</title>
-    <link rel="stylesheet" href="css/style.css?v=3" />
+    <link rel="stylesheet" href="css/style.css?v=4" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -130,122 +130,69 @@
                 </p>
             </article>
 
-            <!-- MOUSE ROTATION: SHAPE & SPEC LAB (Span 2) -->
-            <section class="card mouse-lab-card span-2" id="mice">
+            <!-- MOUSE ROTATION: PHOTO & SPEC SHOWCASE (Span 2) -->
+            <section class="card mouse-showcase-card span-2" id="mice">
                 <div class="card-header">
-                    <span class="card-label">Mouse Rotation • EloShapes Scale</span>
-                    <a class="expand-hint mouse-db-link" href="https://www.eloshapes.com/mouse/compare" target="_blank"
-                        rel="noopener">EloShapes DB ↗</a>
-                </div>
-                <h2>Ultralight Mouse Shape Comparator</h2>
-
-                <div class="mouse-toggles" role="group" aria-label="Toggle mouse outlines">
-                    <button type="button" class="mouse-chip active" data-mouse-toggle="x2f" aria-pressed="true">
-                        <span class="mouse-swatch swatch-x2f"></span>
-                        Pulsar X2F CL <span class="chip-weight">29g</span>
-                    </button>
-                    <button type="button" class="mouse-chip active" data-mouse-toggle="achilles" aria-pressed="true">
-                        <span class="mouse-swatch swatch-achilles"></span>
-                        SLX Achilles (Peleus) <span class="chip-weight">38g</span>
-                    </button>
-                    <button type="button" class="mouse-chip active" data-mouse-toggle="beastx" aria-pressed="true">
-                        <span class="mouse-swatch swatch-beastx"></span>
-                        Beast X Mini · Sky/Pink <span class="chip-weight">34g</span>
-                    </button>
-                </div>
-
-                <div class="mouse-stage">
-                    <div class="mouse-viewport">
-                        <span class="mouse-viewport-label">Top-Down • 1:1 mm</span>
-                        <svg class="mouse-svg" viewBox="0 0 160 150" role="img"
-                            aria-label="Top-down millimeter scale outline comparison of Pulsar X2F CL, Finalmouse SLX Achilles, and WLmouse Beast X Mini">
-                            <defs>
-                                <pattern id="gridTop" width="10" height="10" patternUnits="userSpaceOnUse">
-                                    <path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.045)"
-                                        stroke-width="0.6" />
-                                </pattern>
-                            </defs>
-                            <rect width="160" height="150" fill="url(#gridTop)" rx="8" />
-                            <line x1="80" y1="6" x2="80" y2="144" stroke="rgba(255,255,255,0.07)"
-                                stroke-dasharray="2 3" stroke-width="0.6" />
-
-                            <!-- Finalmouse SLX Achilles (Peleus): 124.8 x 58.9 mm -->
-                            <g class="mouse-shape" data-mouse="achilles">
-                                <path
-                                    d="M 80 12 C 94 12, 105.5 19, 107.2 35 C 108.4 47, 106.6 58, 107.0 70 C 107.6 84, 109.45 94, 109.45 106 C 109.45 125, 97 136.8, 80 136.8 C 63 136.8, 50.55 125, 50.55 106 C 50.55 94, 52.4 84, 53.0 70 C 53.4 58, 51.6 47, 52.8 35 C 54.5 19, 66 12, 80 12 Z" />
-                                <rect x="78" y="23" width="4" height="12" rx="2" class="mouse-detail" />
-                            </g>
-
-                            <!-- WLmouse Beast X Mini (Sky Blue & Pink): 116.0 x 58.0 mm -->
-                            <g class="mouse-shape" data-mouse="beastx">
-                                <path
-                                    d="M 80 12 C 93 12, 104 19, 106.2 34 C 107.2 46, 106.0 56, 106.6 68 C 107.4 81, 109.0 91, 109.0 101 C 109.0 117.5, 96.5 128, 80 128 C 63.5 128, 51.0 117.5, 51.0 101 C 51.0 91, 52.6 81, 53.4 68 C 54.0 56, 52.8 46, 53.8 34 C 56 19, 67 12, 80 12 Z" />
-                                <path d="M 65 92 L 73 84 L 77 95 Z M 95 92 L 87 84 L 83 95 Z M 74 108 L 80 101 L 86 108 L 80 116 Z"
-                                    class="mouse-accent-cutout" />
-                            </g>
-
-                            <!-- Pulsar X2F CrazyLight (CL): 87.5 x 61.1 mm (truncated fingertip) -->
-                            <g class="mouse-shape" data-mouse="x2f">
-                                <path
-                                    d="M 80 12 C 95 12, 107.2 19, 109.2 35 C 110.55 48, 110.55 68, 109.6 86 C 109.0 94.5, 104.5 99.5, 97 99.5 L 63 99.5 C 55.5 99.5, 51.0 94.5, 50.4 86 C 49.45 68, 49.45 48, 50.8 35 C 52.8 19, 65 12, 80 12 Z" />
-                                <rect x="78" y="21" width="4" height="11" rx="2" class="mouse-detail" />
-                            </g>
-                        </svg>
-                    </div>
-
-                    <div class="mouse-viewport">
-                        <span class="mouse-viewport-label">Side Profile • 1:1 mm</span>
-                        <svg class="mouse-svg" viewBox="0 0 160 72" role="img"
-                            aria-label="Side profile millimeter scale outline comparison of Pulsar X2F CL, Finalmouse SLX Achilles, and WLmouse Beast X Mini">
-                            <defs>
-                                <pattern id="gridSide" width="10" height="10" patternUnits="userSpaceOnUse">
-                                    <path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.045)"
-                                        stroke-width="0.6" />
-                                </pattern>
-                            </defs>
-                            <rect width="160" height="72" fill="url(#gridSide)" rx="8" />
-                            <line x1="10" y1="60" x2="152" y2="60" stroke="rgba(255,255,255,0.14)"
-                                stroke-width="0.7" />
-
-                            <!-- Finalmouse SLX Achilles: L=124.8, H=39.5 (x: 19.2..144, peak y: 20.5) -->
-                            <g class="mouse-shape" data-mouse="achilles">
-                                <path
-                                    d="M 19.2 58 C 20 43, 36 22.5, 71 20.5 C 94 19.4, 118 31, 141.5 47.5 C 143.5 49, 144 53, 144 58.5 C 144 59.5, 143 60, 141.5 60 L 22 60 C 20.2 60, 19.2 59.2, 19.2 58 Z" />
-                            </g>
-
-                            <!-- WLmouse Beast X Mini: L=116.0, H=35.0 (x: 28.0..144, peak y: 25.0) -->
-                            <g class="mouse-shape" data-mouse="beastx">
-                                <path
-                                    d="M 28.0 58 C 30 44, 48 26.5, 81 25.0 C 103 24.0, 123 34, 141.5 48.5 C 143.5 50, 144 53.5, 144 58.5 C 144 59.5, 143 60, 141.5 60 L 30.5 60 C 28.8 60, 28.0 59.2, 28.0 58 Z" />
-                                <path d="M 52 43 L 64 36 L 68 44 Z M 73 41 L 84 35 L 88 43 Z"
-                                    class="mouse-accent-cutout" />
-                            </g>
-
-                            <!-- Pulsar X2F CrazyLight: L=87.5, H=31.6 (x: 56.5..144, peak y: 28.4) -->
-                            <g class="mouse-shape" data-mouse="x2f">
-                                <path
-                                    d="M 56.5 58 C 56.8 43, 62 30.5, 85 28.4 C 105 26.8, 124 35.5, 141.5 49 C 143.5 50.5, 144 54, 144 58.5 C 144 59.5, 143 60, 141.5 60 L 59 60 C 57.4 60, 56.5 59.2, 56.5 58 Z" />
-                            </g>
-                        </svg>
+                    <span class="card-label">Mouse Rotation</span>
+                    <div class="mouse-ext-links">
+                        <a class="expand-hint mouse-db-link" href="https://www.eloshapes.com/mouse/compare"
+                            target="_blank" rel="noopener">EloShapes ↗</a>
+                        <a class="expand-hint mouse-db-link" href="https://eyejokerdb.com/ko/benchmarks/mouse"
+                            target="_blank" rel="noopener">EJDB ↗</a>
                     </div>
                 </div>
+                <h2>Ultralight Gaming Mice</h2>
 
-                <div class="mouse-specs">
-                    <div class="mouse-spec-item" data-mouse-spec="x2f">
-                        <span class="spec-name"><i class="mouse-swatch swatch-x2f"></i> Pulsar X2F CL</span>
-                        <strong>87.5 × 61.1 × 31.6 mm</strong>
-                        <span class="spec-meta">29g • Fingertip • XS-2 8K</span>
-                    </div>
-                    <div class="mouse-spec-item" data-mouse-spec="achilles">
-                        <span class="spec-name"><i class="mouse-swatch swatch-achilles"></i> SLX Achilles (Peleus)</span>
-                        <strong>124.8 × 58.9 × 39.5 mm</strong>
-                        <span class="spec-meta">38g • Carbon • TMR-DS 8K</span>
-                    </div>
-                    <div class="mouse-spec-item" data-mouse-spec="beastx">
-                        <span class="spec-name"><i class="mouse-swatch swatch-beastx"></i> Beast X Mini (Sky/Pink)</span>
-                        <strong>116.0 × 58.0 × 35.0 mm</strong>
-                        <span class="spec-meta">34g • Magnesium • 8K</span>
-                    </div>
+                <div class="mouse-grid">
+                    <article class="mouse-item">
+                        <div class="mouse-photo-wrap">
+                            <img class="mouse-photo"
+                                src="https://www.pulsar.gg/cdn/shop/files/PulsarLab-X2F_crazylight_Black_front_large.png?v=1790069280"
+                                alt="Pulsar X2F CrazyLight gaming mouse" loading="lazy" />
+                            <span class="mouse-photo-fallback">X2F CL</span>
+                            <span class="mouse-weight-badge">29g</span>
+                        </div>
+                        <div class="mouse-info">
+                            <span class="mouse-variant"><i class="mouse-swatch swatch-x2f"></i> Fingertip · Black</span>
+                            <h3>Pulsar X2F CL</h3>
+                            <span class="mouse-dims">87.5 × 61.1 × 31.6 mm</span>
+                            <span class="mouse-spec-line">XS-2 Sensor • 8K • Optical</span>
+                        </div>
+                    </article>
+
+                    <article class="mouse-item">
+                        <div class="mouse-photo-wrap">
+                            <img class="mouse-photo"
+                                src="https://finalmouse.com/cdn/shop/files/black_b_2.png?v=1792379993&amp;width=1080"
+                                alt="Finalmouse SLX Achilles Son of Peleus gaming mouse" loading="lazy" />
+                            <span class="mouse-photo-fallback">SLX ACHILLES</span>
+                            <span class="mouse-weight-badge">38g</span>
+                        </div>
+                        <div class="mouse-info">
+                            <span class="mouse-variant"><i class="mouse-swatch swatch-achilles"></i> Son of
+                                Peleus</span>
+                            <h3>Finalmouse SLX Achilles</h3>
+                            <span class="mouse-dims">124.8 × 58.9 × 39.5 mm</span>
+                            <span class="mouse-spec-line">F1 Sensor • TMR-DS • Carbon</span>
+                        </div>
+                    </article>
+
+                    <article class="mouse-item">
+                        <div class="mouse-photo-wrap">
+                            <img class="mouse-photo"
+                                src="https://maxesport.gg/cdn/shop/files/WLMouse-Beast-X-Mini-Pro-8K-Rose-Bleu-Side-Slits-1.webp"
+                                alt="WLmouse Beast X Mini Sky Blue and Pink gaming mouse" loading="lazy" />
+                            <span class="mouse-photo-fallback">BEAST X MINI</span>
+                            <span class="mouse-weight-badge">34g</span>
+                        </div>
+                        <div class="mouse-info">
+                            <span class="mouse-variant"><i class="mouse-swatch swatch-beastx"></i> Sky Blue &amp;
+                                Pink</span>
+                            <h3>WLmouse Beast X Mini</h3>
+                            <span class="mouse-dims">116.0 × 58.0 × 35.0 mm</span>
+                            <span class="mouse-spec-line">PAW3395 • 8K • Magnesium</span>
+                        </div>
+                    </article>
                 </div>
             </section>
 
@@ -306,7 +253,7 @@
         </div>
     </div>
 
-    <script src="js/main.js?v=3"></script>
+    <script src="js/main.js?v=4"></script>
 </body>
 
 </html>
