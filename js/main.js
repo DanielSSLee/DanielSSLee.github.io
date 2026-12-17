@@ -8,13 +8,13 @@ const modalIframe = document.getElementById("modalIframe");
 const reloadEmbedBtn = document.getElementById("reloadEmbedBtn");
 const expandEmbedBtn = document.getElementById("expandEmbedBtn");
 
-function resetEmbedExpandState() {
+function setEmbedFullscreen(isFullscreen) {
     if (modalPanel) {
-        modalPanel.classList.remove("fullscreen-embed");
+        modalPanel.classList.toggle("fullscreen-embed", isFullscreen);
     }
     if (expandEmbedBtn) {
-        expandEmbedBtn.textContent = "Expand";
-        expandEmbedBtn.setAttribute("aria-pressed", "false");
+        expandEmbedBtn.textContent = isFullscreen ? "Compact" : "Expand";
+        expandEmbedBtn.setAttribute("aria-pressed", String(isFullscreen));
     }
 }
 
@@ -57,17 +57,17 @@ function openCardModal(card) {
         bulletsList.appendChild(li);
     });
 
-    resetEmbedExpandState();
-
     const embedUrl = card.dataset.embed;
     if (embedUrl && embedWrap && modalIframe) {
         modalIframe.src = embedUrl;
         embedWrap.hidden = false;
         if (modalPanel) modalPanel.classList.add("has-embed");
+        setEmbedFullscreen(true);
     } else if (embedWrap && modalIframe) {
         modalIframe.src = "";
         embedWrap.hidden = true;
         if (modalPanel) modalPanel.classList.remove("has-embed");
+        setEmbedFullscreen(false);
     }
 
     modal.classList.add("open");
@@ -85,7 +85,7 @@ function closeCardModal() {
     if (modalPanel) {
         modalPanel.classList.remove("has-embed");
     }
-    resetEmbedExpandState();
+    setEmbedFullscreen(false);
     history.replaceState(null, "", window.location.pathname);
 }
 
@@ -101,9 +101,7 @@ if (reloadEmbedBtn && modalIframe) {
 if (expandEmbedBtn && modalPanel) {
     expandEmbedBtn.addEventListener("click", (e) => {
         e.stopPropagation();
-        const isFullscreen = modalPanel.classList.toggle("fullscreen-embed");
-        expandEmbedBtn.textContent = isFullscreen ? "Compact" : "Expand";
-        expandEmbedBtn.setAttribute("aria-pressed", String(isFullscreen));
+        setEmbedFullscreen(!modalPanel.classList.contains("fullscreen-embed"));
     });
 }
 
