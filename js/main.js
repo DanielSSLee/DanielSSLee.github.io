@@ -6,6 +6,17 @@ const modalPanel = modal ? modal.querySelector(".modal-panel") : null;
 const embedWrap = document.getElementById("modalEmbedWrap");
 const modalIframe = document.getElementById("modalIframe");
 const reloadEmbedBtn = document.getElementById("reloadEmbedBtn");
+const expandEmbedBtn = document.getElementById("expandEmbedBtn");
+
+function resetEmbedExpandState() {
+    if (modalPanel) {
+        modalPanel.classList.remove("fullscreen-embed");
+    }
+    if (expandEmbedBtn) {
+        expandEmbedBtn.textContent = "Expand";
+        expandEmbedBtn.setAttribute("aria-pressed", "false");
+    }
+}
 
 // 1. Stagger index + Raycast/Linear cursor-tracking radial spotlight
 allCards.forEach((card, index) => {
@@ -46,6 +57,8 @@ function openCardModal(card) {
         bulletsList.appendChild(li);
     });
 
+    resetEmbedExpandState();
+
     const embedUrl = card.dataset.embed;
     if (embedUrl && embedWrap && modalIframe) {
         modalIframe.src = embedUrl;
@@ -72,6 +85,7 @@ function closeCardModal() {
     if (modalPanel) {
         modalPanel.classList.remove("has-embed");
     }
+    resetEmbedExpandState();
     history.replaceState(null, "", window.location.pathname);
 }
 
@@ -81,6 +95,15 @@ if (reloadEmbedBtn && modalIframe) {
         if (modalIframe.src) {
             modalIframe.src = modalIframe.src;
         }
+    });
+}
+
+if (expandEmbedBtn && modalPanel) {
+    expandEmbedBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const isFullscreen = modalPanel.classList.toggle("fullscreen-embed");
+        expandEmbedBtn.textContent = isFullscreen ? "Compact" : "Expand";
+        expandEmbedBtn.setAttribute("aria-pressed", String(isFullscreen));
     });
 }
 

@@ -182,7 +182,10 @@
             <div id="modalEmbedWrap" class="modal-embed-wrap" hidden>
                 <div class="modal-embed-bar">
                     <span>Embedded View: muhan-maesu.onrender.com</span>
-                    <button type="button" class="btn btn-secondary btn-sm" id="reloadEmbedBtn">Reload</button>
+                    <div class="modal-embed-actions">
+                        <button type="button" class="btn btn-secondary btn-sm" id="reloadEmbedBtn">Reload</button>
+                        <button type="button" class="btn btn-secondary btn-sm" id="expandEmbedBtn" aria-pressed="false">Expand</button>
+                    </div>
                 </div>
                 <iframe id="modalIframe" title="Muhan Maesu" loading="lazy"
                     allow="clipboard-write; clipboard-read"></iframe>
