@@ -466,6 +466,7 @@ body::before {
 .modal-panel.has-embed {
     width: min(1360px, 95vw);
     max-width: 95vw;
+    height: min(92vh, 960px);
     max-height: 92vh;
     display: flex;
     flex-direction: column;
@@ -553,7 +554,7 @@ body::before {
     display: block;
     width: 100%;
     height: min(68vh, 760px);
-    flex: 1;
+    flex: 1 1 auto;
     min-height: 0;
     border: 0;
 }
