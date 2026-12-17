@@ -124,6 +124,24 @@
                 </p>
             </article>
 
+            <!-- MUHAN MAESU TRADING APP (Span 1) -->
+            <article class="card project-card span-1" id="muhan-maesu" data-modal-id="muhan-maesu"
+                data-title="Muhan Maesu (무한매수)" data-tags="Live App • Render • Quantitative Trading"
+                data-summary="Interactive web app for Muhan Maesu strategy tracking and position management, embedded directly inside this preview modal."
+                data-bullets="Opens inside the modal so you stay on DanielSSLee.github.io|Includes a Reload button in the embed bar and a direct external link below|First load on Render may take a few seconds to wake if idle"
+                data-embed="https://muhan-maesu.onrender.com/" data-page="https://muhan-maesu.onrender.com/"
+                data-repo="https://github.com/DanielSSLee">
+                <div class="card-header">
+                    <span class="card-label">Live App</span>
+                    <span class="expand-hint">Quick View ⤢</span>
+                </div>
+                <h2>Muhan Maesu</h2>
+                <p class="tech-line">무한매수 • Render • Embedded View</p>
+                <p class="card-desc">
+                    Interactive Muhan Maesu app hosted on Render and viewable inside the site modal.
+                </p>
+            </article>
+
             <!-- TECH STACK & LINKS (Span 1) -->
             <section class="card stack-card span-1" id="stack">
                 <div class="card-header">
@@ -159,6 +177,17 @@
             <h2 id="modalTitle"></h2>
             <p id="modalSummary" class="modal-summary"></p>
             <ul id="modalBullets" class="modal-bullets"></ul>
+
+            <!-- Embedded app frame (shown only when a card sets data-embed) -->
+            <div id="modalEmbedWrap" class="modal-embed-wrap" hidden>
+                <div class="modal-embed-bar">
+                    <span>Embedded View: muhan-maesu.onrender.com</span>
+                    <button type="button" class="btn btn-secondary btn-sm" id="reloadEmbedBtn">Reload</button>
+                </div>
+                <iframe id="modalIframe" title="Muhan Maesu" loading="lazy"
+                    allow="clipboard-write; clipboard-read"></iframe>
+            </div>
+
             <div class="modal-actions">
                 <a id="modalFullPageLink" href="#" class="btn btn-primary">Read Full Write-up →</a>
                 <a id="modalRepoLink" href="#" target="_blank" rel="noopener" class="btn btn-secondary">View GitHub

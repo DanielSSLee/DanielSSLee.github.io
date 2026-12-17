@@ -2,6 +2,10 @@ const modal = document.getElementById("projectModal");
 const closeModalBtn = document.getElementById("closeModalBtn");
 const projectCards = document.querySelectorAll(".project-card");
 const allCards = document.querySelectorAll(".card");
+const modalPanel = modal ? modal.querySelector(".modal-panel") : null;
+const embedWrap = document.getElementById("modalEmbedWrap");
+const modalIframe = document.getElementById("modalIframe");
+const reloadEmbedBtn = document.getElementById("reloadEmbedBtn");
 
 // 1. Stagger index + Raycast/Linear cursor-tracking radial spotlight
 allCards.forEach((card, index) => {
@@ -19,7 +23,19 @@ function openCardModal(card) {
     document.getElementById("modalTitle").textContent = card.dataset.title;
     document.getElementById("modalTags").textContent = card.dataset.tags;
     document.getElementById("modalSummary").textContent = card.dataset.summary;
-    document.getElementById("modalFullPageLink").href = card.dataset.page;
+
+    const fullPageLink = document.getElementById("modalFullPageLink");
+    fullPageLink.href = card.dataset.page;
+    if (card.dataset.page.startsWith("http")) {
+        fullPageLink.textContent = "Open in New Tab ↗";
+        fullPageLink.target = "_blank";
+        fullPageLink.rel = "noopener noreferrer";
+    } else {
+        fullPageLink.textContent = "Read Full Write-up →";
+        fullPageLink.removeAttribute("target");
+        fullPageLink.removeAttribute("rel");
+    }
+
     document.getElementById("modalRepoLink").href = card.dataset.repo;
 
     const bulletsList = document.getElementById("modalBullets");
@@ -30,6 +46,17 @@ function openCardModal(card) {
         bulletsList.appendChild(li);
     });
 
+    const embedUrl = card.dataset.embed;
+    if (embedUrl && embedWrap && modalIframe) {
+        modalIframe.src = embedUrl;
+        embedWrap.hidden = false;
+        if (modalPanel) modalPanel.classList.add("has-embed");
+    } else if (embedWrap && modalIframe) {
+        modalIframe.src = "";
+        embedWrap.hidden = true;
+        if (modalPanel) modalPanel.classList.remove("has-embed");
+    }
+
     modal.classList.add("open");
     modal.setAttribute("aria-hidden", "false");
     history.replaceState(null, "", `#${card.dataset.modalId}`);
@@ -38,7 +65,23 @@ function openCardModal(card) {
 function closeCardModal() {
     modal.classList.remove("open");
     modal.setAttribute("aria-hidden", "true");
+    if (modalIframe && embedWrap) {
+        modalIframe.src = "";
+        embedWrap.hidden = true;
+    }
+    if (modalPanel) {
+        modalPanel.classList.remove("has-embed");
+    }
     history.replaceState(null, "", window.location.pathname);
+}
+
+if (reloadEmbedBtn && modalIframe) {
+    reloadEmbedBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (modalIframe.src) {
+            modalIframe.src = modalIframe.src;
+        }
+    });
 }
 
 projectCards.forEach((card) => {
