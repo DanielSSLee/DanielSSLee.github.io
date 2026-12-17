@@ -5,7 +5,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Seung Sik Lee — Computer Engineer</title>
-    <link rel="stylesheet" href="css/style.css?v=4" />
+    <link rel="stylesheet" href="css/style.css?v=6" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -94,7 +94,7 @@
                 data-title="Hobbies & Desk Setup"
                 data-tags="PC Rig • Venom60HE RGB • Creality SPARKX i8 • Ultralight Mice"
                 data-summary="Personal desk setup and hardware hobbies — custom Hall Effect keyboard tuning, ultralight mouse collecting, high-refresh PC building, and multicolor 3D printing."
-                data-bullets="PC Rig: AMD Ryzen 7 9800X3D, NVIDIA RTX 5080, 64GB DDR5|Keyboard: Custom Geonworks Venom60HE RGB (60% Hall Effect, 8KHz polling, Rapid Trigger)|3D Printer: Creality SPARKX i8 (QuarTeks 4-color hotend — currently shipping)|Mouse Rotation: Pulsar X2F CrazyLight (29g), Finalmouse SLX Achilles — Son of Peleus (38g), WLmouse Beast X Mini Sky Blue & Pink (34g)"
+                data-bullets="PC Rig: AMD Ryzen 7 9800X3D, NVIDIA RTX 5080, 64GB DDR5|Keyboard: Custom Geonworks Venom60HE RGB (60% Hall Effect, 8KHz polling, Rapid Trigger)|3D Printer: Creality SPARKX i8 (QuarTeks 4-color hotend — currently shipping)|Mouse Rotation: Pulsar X2F CrazyLight (29g — fast-paced tracking, Overwatch), Finalmouse SLX Achilles — Son of Peleus (38g — tac FPS, CS2/Valorant), WLmouse Beast X Mini Sky Blue & Pink (34g — general use & other games)"
                 data-page="projects/cmms.html#hobbies" data-repo="https://github.com/DanielSSLee">
                 <div class="card-header">
                     <span class="card-label">Hobbies &amp; Setup</span>
@@ -135,10 +135,11 @@
                 <div class="card-header">
                     <span class="card-label">Mouse Rotation</span>
                     <div class="mouse-ext-links">
-                        <a class="expand-hint mouse-db-link" href="https://www.eloshapes.com/mouse/compare"
-                            target="_blank" rel="noopener">EloShapes ↗</a>
-                        <a class="expand-hint mouse-db-link" href="https://eyejokerdb.com/ko/benchmarks/mouse"
-                            target="_blank" rel="noopener">EJDB ↗</a>
+                        <a class="expand-hint mouse-db-link"
+                            href="https://www.eloshapes.com/mouse/compare?p=pulsar-x2f-crazylight-vs.-wlmouse-beast-x-mini-vs.-finalmouse-starlight-x"
+                            target="_blank" rel="noopener">Compare on EloShapes ↗</a>
+                        <button type="button" class="expand-hint mouse-collection-btn" id="openMouseCollectionBtn">View
+                            Full Collection (8) →</button>
                     </div>
                 </div>
                 <h2>Ultralight Gaming Mice</h2>
@@ -146,8 +147,7 @@
                 <div class="mouse-grid">
                     <article class="mouse-item">
                         <div class="mouse-photo-wrap">
-                            <img class="mouse-photo"
-                                src="https://www.pulsar.gg/cdn/shop/files/PulsarLab-X2F_crazylight_Black_front_large.png?v=1790069280"
+                            <img class="mouse-photo" src="assets/mice/pulsar-x2f-cl.png"
                                 alt="Pulsar X2F CrazyLight gaming mouse" loading="lazy" />
                             <span class="mouse-photo-fallback">X2F CL</span>
                             <span class="mouse-weight-badge">29g</span>
@@ -157,6 +157,7 @@
                             <h3>Pulsar X2F CL</h3>
                             <span class="mouse-dims">87.5 × 61.1 × 31.6 mm</span>
                             <span class="mouse-spec-line">XS-2 Sensor • 8K • Optical</span>
+                            <span class="mouse-use">Fast-paced tracking (Overwatch)</span>
                         </div>
                     </article>
 
@@ -173,6 +174,7 @@
                             <h3>Finalmouse SLX Achilles</h3>
                             <span class="mouse-dims">124.8 × 58.9 × 39.5 mm</span>
                             <span class="mouse-spec-line">F1 Sensor • TMR-DS • Carbon</span>
+                            <span class="mouse-use">Tac FPS (CS2, Valorant)</span>
                         </div>
                     </article>
 
@@ -189,6 +191,7 @@
                             <h3>WLmouse Beast X Mini</h3>
                             <span class="mouse-dims">116.0 × 58.0 × 35.0 mm</span>
                             <span class="mouse-spec-line">PAW3395 • 8K • Magnesium</span>
+                            <span class="mouse-use">General use / other games</span>
                         </div>
                     </article>
                 </div>
@@ -251,7 +254,157 @@
         </div>
     </div>
 
-    <script src="js/main.js?v=4"></script>
+    <!-- FULL MOUSE COLLECTION MODAL -->
+    <div class="modal-backdrop" id="mouseCollectionModal" aria-hidden="true">
+        <div class="modal-panel mouse-collection-panel" role="dialog" aria-modal="true"
+            aria-labelledby="mouseCollectionTitle">
+            <div class="modal-top">
+                <span class="card-label">Mouse Collection • 8 Mice</span>
+                <button class="modal-close" id="closeMouseCollectionBtn" aria-label="Close mouse collection">✕</button>
+            </div>
+            <div class="mouse-collection-head">
+                <h2 id="mouseCollectionTitle">Full Mouse Collection</h2>
+                <a class="expand-hint mouse-db-link"
+                    href="https://www.eloshapes.com/mouse/compare?p=pulsar-x2f-crazylight-vs.-wlmouse-beast-x-mini-vs.-finalmouse-starlight-x"
+                    target="_blank" rel="noopener">Compare Top 3 on EloShapes ↗</a>
+            </div>
+
+            <div class="mouse-grid mouse-grid-full">
+                <article class="mouse-item">
+                    <div class="mouse-photo-wrap">
+                        <img class="mouse-photo" src="assets/mice/pulsar-x2f-cl.png"
+                            alt="Pulsar X2F CrazyLight gaming mouse" loading="lazy" />
+                        <span class="mouse-photo-fallback">X2F CL</span>
+                        <span class="mouse-weight-badge">29g</span>
+                    </div>
+                    <div class="mouse-info">
+                        <span class="mouse-variant"><i class="mouse-swatch swatch-x2f"></i> Fingertip · Black</span>
+                        <h3>Pulsar X2F CL</h3>
+                        <span class="mouse-dims">87.5 × 61.1 × 31.6 mm</span>
+                        <span class="mouse-spec-line">XS-2 Sensor • 8K • Optical</span>
+                        <span class="mouse-use">Fast-paced tracking (Overwatch)</span>
+                    </div>
+                </article>
+
+                <article class="mouse-item">
+                    <div class="mouse-photo-wrap">
+                        <img class="mouse-photo" src="assets/mice/finalmouse-slx-achilles.png"
+                            alt="Finalmouse SLX Achilles Son of Peleus gaming mouse" loading="lazy" />
+                        <span class="mouse-photo-fallback">SLX ACHILLES</span>
+                        <span class="mouse-weight-badge">38g</span>
+                    </div>
+                    <div class="mouse-info">
+                        <span class="mouse-variant"><i class="mouse-swatch swatch-achilles"></i> Son of Peleus</span>
+                        <h3>Finalmouse SLX Achilles</h3>
+                        <span class="mouse-dims">124.8 × 58.9 × 39.5 mm</span>
+                        <span class="mouse-spec-line">F1 Sensor • TMR-DS • Carbon</span>
+                        <span class="mouse-use">Tac FPS (CS2, Valorant)</span>
+                    </div>
+                </article>
+
+                <article class="mouse-item">
+                    <div class="mouse-photo-wrap">
+                        <img class="mouse-photo" src="assets/mice/wlmouse-beast-x-mini.png"
+                            alt="WLmouse Beast X Mini Sky Blue and Pink gaming mouse" loading="lazy" />
+                        <span class="mouse-photo-fallback">BEAST X MINI</span>
+                        <span class="mouse-weight-badge">34g</span>
+                    </div>
+                    <div class="mouse-info">
+                        <span class="mouse-variant"><i class="mouse-swatch swatch-beastx"></i> Sky Blue &amp;
+                            Pink</span>
+                        <h3>WLmouse Beast X Mini</h3>
+                        <span class="mouse-dims">116.0 × 58.0 × 35.0 mm</span>
+                        <span class="mouse-spec-line">PAW3395 • 8K • Magnesium</span>
+                        <span class="mouse-use">General use / other games</span>
+                    </div>
+                </article>
+
+                <article class="mouse-item">
+                    <div class="mouse-photo-wrap">
+                        <img class="mouse-photo" src="assets/mice/razer-viper-mini-se.png"
+                            alt="Razer Viper Mini Signature Edition gaming mouse" loading="lazy" />
+                        <span class="mouse-photo-fallback">VIPER MINI SE</span>
+                        <span class="mouse-weight-badge">49g</span>
+                    </div>
+                    <div class="mouse-info">
+                        <span class="mouse-variant"><i class="mouse-swatch swatch-vmse"></i> Signature Edition</span>
+                        <h3>Razer Viper Mini SE</h3>
+                        <span class="mouse-dims">119.0 × 62.0 × 39.0 mm</span>
+                        <span class="mouse-spec-line">Focus Pro 30K • 8K • Magnesium</span>
+                        <span class="mouse-use">Collection · Exoskeleton</span>
+                    </div>
+                </article>
+
+                <article class="mouse-item">
+                    <div class="mouse-photo-wrap">
+                        <img class="mouse-photo" src="assets/mice/g-wolves-fenrir-pro-8k.png"
+                            alt="G-Wolves Fenrir Pro 8K gaming mouse" loading="lazy" />
+                        <span class="mouse-photo-fallback">FENRIR PRO</span>
+                        <span class="mouse-weight-badge">19g</span>
+                    </div>
+                    <div class="mouse-info">
+                        <span class="mouse-variant"><i class="mouse-swatch swatch-fenrir"></i> Fingertip · Black</span>
+                        <h3>G-Wolves Fenrir Pro 8K</h3>
+                        <span class="mouse-dims">81.7 × 61.2 × 28.3 mm</span>
+                        <span class="mouse-spec-line">PAW3950 • 8K • Ultralight</span>
+                        <span class="mouse-use">Collection · Pure Fingertip</span>
+                    </div>
+                </article>
+
+                <article class="mouse-item">
+                    <div class="mouse-photo-wrap">
+                        <img class="mouse-photo" src="assets/mice/pulsar-xlite-v3-mini.png"
+                            alt="Pulsar Xlite V3 Mini gaming mouse" loading="lazy" />
+                        <span class="mouse-photo-fallback">XLITE V3 MINI</span>
+                        <span class="mouse-weight-badge">52g</span>
+                    </div>
+                    <div class="mouse-info">
+                        <span class="mouse-variant"><i class="mouse-swatch swatch-xlite"></i> Ergonomic · Black</span>
+                        <h3>Pulsar Xlite V3 Mini</h3>
+                        <span class="mouse-dims">115.6 × 63.4 × 40.7 mm</span>
+                        <span class="mouse-spec-line">PAW3395 • 4K Ready • Optical</span>
+                        <span class="mouse-use">Collection · Ergo Mini</span>
+                    </div>
+                </article>
+
+                <article class="mouse-item">
+                    <div class="mouse-photo-wrap">
+                        <img class="mouse-photo" src="assets/mice/pulsar-x2v2-nezuko.png"
+                            alt="Pulsar X2V2 Nezuko Edition gaming mouse" loading="lazy" />
+                        <span class="mouse-photo-fallback">X2V2 NEZUKO</span>
+                        <span class="mouse-weight-badge">52g</span>
+                    </div>
+                    <div class="mouse-info">
+                        <span class="mouse-variant"><i class="mouse-swatch swatch-nezuko"></i> Demon Slayer ·
+                            Mini</span>
+                        <h3>Pulsar X2V2 Nezuko</h3>
+                        <span class="mouse-dims">115.6 × 60.6 × 36.6 mm</span>
+                        <span class="mouse-spec-line">PAW3395 • 4K Ready • Optical</span>
+                        <span class="mouse-use">Collection · Limited Edition</span>
+                    </div>
+                </article>
+
+                <article class="mouse-item">
+                    <div class="mouse-photo-wrap">
+                        <img class="mouse-photo" src="assets/mice/pulsar-x2v2-djmax-die-in.png"
+                            alt="Pulsar X2V2 DJMAX DIE IN gaming mouse" loading="lazy" />
+                        <span class="mouse-photo-fallback">X2V2 DIE IN</span>
+                        <span class="mouse-weight-badge">51g</span>
+                    </div>
+                    <div class="mouse-info">
+                        <span class="mouse-variant"><i class="mouse-swatch swatch-djmax"></i> DJMAX Respect V ·
+                            Mini</span>
+                        <h3>Pulsar X2V2 DJMAX DIE IN</h3>
+                        <span class="mouse-dims">115.6 × 61.0 × 37.0 mm</span>
+                        <span class="mouse-spec-line">PAW3395 • 4K Ready • Optical</span>
+                        <span class="mouse-use">Collection · Limited Edition</span>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js?v=6"></script>
 </body>
 
 </html>

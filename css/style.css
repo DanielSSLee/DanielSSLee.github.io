@@ -572,7 +572,8 @@ body::before {
 .mouse-ext-links {
     display: flex;
     align-items: center;
-    gap: 0.85rem;
+    gap: 0.9rem;
+    flex-wrap: wrap;
 }
 
 .mouse-db-link {
@@ -581,6 +582,39 @@ body::before {
 
 .mouse-db-link:hover {
     color: var(--accent-primary);
+}
+
+.mouse-collection-btn {
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    color: var(--accent-primary);
+}
+
+.mouse-collection-btn:hover {
+    text-decoration: underline;
+    color: var(--accent-primary);
+}
+
+.mouse-collection-panel {
+    width: min(1160px, 95vw);
+    max-width: 95vw;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.mouse-collection-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.mouse-grid-full {
+    grid-template-columns: repeat(4, 1fr);
+    margin-top: 1rem;
 }
 
 .mouse-grid {
@@ -611,17 +645,17 @@ body::before {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 0.75rem;
+    padding: 0.45rem 0.5rem;
     background: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.055), transparent 72%);
     border-bottom: 1px solid var(--border-subtle);
     overflow: hidden;
 }
 
 .mouse-photo {
+    height: 100%;
+    width: auto;
     max-width: 100%;
-    max-height: 100%;
     object-fit: contain;
-    border-radius: 6px;
     filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.55));
     transition: transform 200ms var(--ease-out-expo);
 }
@@ -665,6 +699,7 @@ body::before {
     padding: 0.75rem 0.8rem 0.85rem;
     display: flex;
     flex-direction: column;
+    flex: 1;
     gap: 0.2rem;
 }
 
@@ -694,6 +729,15 @@ body::before {
 .mouse-spec-line {
     font-size: 0.74rem;
     color: var(--text-muted);
+    margin-bottom: 0.35rem;
+}
+
+.mouse-use {
+    margin-top: auto;
+    padding-top: 0.45rem;
+    border-top: 1px solid var(--border-subtle);
+    font-size: 0.74rem;
+    color: var(--text-secondary);
 }
 
 .mouse-swatch {
@@ -717,6 +761,30 @@ body::before {
 .swatch-beastx {
     background: linear-gradient(135deg, #38bdf8 50%, #f472b6 50%);
     box-shadow: 0 0 8px rgba(244, 114, 182, 0.45);
+}
+
+.swatch-vmse {
+    background: #9ca3af;
+    box-shadow: 0 0 8px rgba(156, 163, 175, 0.45);
+}
+
+.swatch-fenrir {
+    background: #60a5fa;
+    box-shadow: 0 0 8px rgba(96, 165, 250, 0.45);
+}
+
+.swatch-xlite {
+    background: #71717a;
+}
+
+.swatch-nezuko {
+    background: #f9a8d4;
+    box-shadow: 0 0 8px rgba(249, 168, 212, 0.45);
+}
+
+.swatch-djmax {
+    background: linear-gradient(135deg, #f4f4f5 50%, #e11d48 50%);
+    box-shadow: 0 0 8px rgba(225, 29, 72, 0.45);
 }
 
 /* Staggered Entrance Choreography (Respects Reduced Motion) */
@@ -749,6 +817,10 @@ body::before {
     .span-3,
     .span-2 {
         grid-column: span 2;
+    }
+
+    .mouse-grid-full {
+        grid-template-columns: repeat(2, 1fr);
     }
 }
 

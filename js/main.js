@@ -149,8 +149,47 @@ if (copyBtn) {
 
 // 4. Graceful image fallback for mouse showcase photos
 document.querySelectorAll(".mouse-photo").forEach((img) => {
-    img.addEventListener("error", () => {
+    const markMissing = () => {
         const wrap = img.closest(".mouse-photo-wrap");
         if (wrap) wrap.classList.add("photo-missing");
+    };
+    img.addEventListener("error", markMissing);
+    if (img.complete && img.naturalWidth === 0) markMissing();
+});
+
+// 5. Full Mouse Collection Modal
+const mouseCollectionModal = document.getElementById("mouseCollectionModal");
+const openMouseCollectionBtn = document.getElementById("openMouseCollectionBtn");
+const closeMouseCollectionBtn = document.getElementById("closeMouseCollectionBtn");
+
+function openMouseCollection() {
+    if (!mouseCollectionModal) return;
+    mouseCollectionModal.classList.add("open");
+    mouseCollectionModal.setAttribute("aria-hidden", "false");
+}
+
+function closeMouseCollection() {
+    if (!mouseCollectionModal) return;
+    mouseCollectionModal.classList.remove("open");
+    mouseCollectionModal.setAttribute("aria-hidden", "true");
+}
+
+if (openMouseCollectionBtn) {
+    openMouseCollectionBtn.addEventListener("click", openMouseCollection);
+}
+
+if (closeMouseCollectionBtn) {
+    closeMouseCollectionBtn.addEventListener("click", closeMouseCollection);
+}
+
+if (mouseCollectionModal) {
+    mouseCollectionModal.addEventListener("click", (e) => {
+        if (e.target === mouseCollectionModal) closeMouseCollection();
     });
+}
+
+document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && mouseCollectionModal && mouseCollectionModal.classList.contains("open")) {
+        closeMouseCollection();
+    }
 });
