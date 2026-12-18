@@ -153,8 +153,11 @@
     --card-opacity: 0;
     --rx: 0deg;
     --ry: 0deg;
+    --sir-angle: 0deg;
+    --shift: 2px;
     --sx: 0px;
     --sy: 24px;
+    --card-glow: hsl(175, 100%, 90%);
 
     /* SV151 sunpillar spectrum */
     --sp-1: hsl(2, 100%, 73%);
@@ -163,8 +166,22 @@
     --sp-4: hsl(176, 100%, 76%);
     --sp-5: hsl(228, 100%, 74%);
     --sp-6: hsl(283, 100%, 73%);
+    --holo: var(--sp-1), var(--sp-2), var(--sp-3), var(--sp-4), var(--sp-5), var(--sp-6), var(--sp-1);
+    --ir-clip: polygon(94.8% 2.8%, 95.7% 3.2%, 96.2% 3.8%, 96.2% 96%, 95.9% 96.8%, 94.8% 97.3%, 5% 97.3%, 4.2% 96.9%, 3.8% 96.2%, 3.8% 6.1%, 15% 6.1%, 16% 5%, 17.9% 4%, 19% 2.8%);
 
     transform: rotateX(var(--rx)) rotateY(var(--ry));
+}
+
+.tcg-card[data-type="grass"] {
+    --card-glow: hsl(96, 81%, 65%);
+}
+
+.tcg-card[data-type="fire"] {
+    --card-glow: hsl(9, 81%, 59%);
+}
+
+.tcg-card[data-type="water"] {
+    --card-glow: hsl(192, 97%, 60%);
 }
 
 .tcg-card-art {
@@ -228,197 +245,267 @@
 }
 
 .tcg-card[data-foil="sir"] {
+    --glitter-size: 150px 150px;
     background: linear-gradient(145deg, #1a2130 0%, #0d1017 55%, #20283a 100%);
-    border-color: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.22);
 }
 
-/* Layer 1: Sunpillar diagonal prismatic holo (inspired by poke-151.simey.me) */
+/* Shared positioning for multi-layer holo & glitter overlays */
 .tcg-card-holo,
 .tcg-card-holo::before,
-.tcg-card-holo::after {
+.tcg-card-holo::after,
+.tcg-card-sparkle,
+.tcg-card-sparkle::before,
+.tcg-card-sparkle::after,
+.tcg-card-texture,
+.tcg-card-glare,
+.tcg-card-glare2 {
     position: absolute;
     inset: 0;
     pointer-events: none;
     border-radius: inherit;
 }
 
-.tcg-card-holo {
-    z-index: 3;
-    opacity: calc(var(--card-opacity) * 0.85);
-    mix-blend-mode: color-dodge;
-    background-image:
-        repeating-linear-gradient(110deg,
-            var(--sp-1) 5%,
-            var(--sp-2) 10%,
-            var(--sp-3) 15%,
-            var(--sp-4) 20%,
-            var(--sp-5) 25%,
-            var(--sp-6) 30%,
-            var(--sp-1) 35%),
-        repeating-linear-gradient(128deg,
-            rgba(14, 21, 46, 0.85) 0%,
-            rgba(180, 215, 235, 0.35) 3.8%,
-            rgba(180, 215, 235, 0.55) 4.6%,
-            rgba(180, 215, 235, 0.35) 5.4%,
-            rgba(14, 21, 46, 0.85) 10%,
-            rgba(14, 21, 46, 0.85) 12%),
-        radial-gradient(farthest-corner circle at var(--mx) var(--my),
-            rgba(0, 0, 0, 0.08) 12%,
-            rgba(0, 0, 0, 0.28) 28%,
-            rgba(0, 0, 0, 0.72) 115%);
-    background-size: 400% 400%, 240% 240%, 100% 100%;
-    background-position:
-        calc(((50% - var(--bgx)) * 2.4) + 50%) calc(((50% - var(--bgy)) * 3.2) + 50%),
-        var(--bgx) var(--bgy),
-        center;
-    background-blend-mode: overlay, hard-light, normal;
-    filter: brightness(calc((var(--from-center) * 0.32) + 0.52)) contrast(2.1) saturate(0.85);
-    will-change: background-position, opacity, filter;
-}
-
-/* Counter-moving liquid prism interference */
-.tcg-card-holo::after {
-    content: "";
-    background-image:
-        repeating-linear-gradient(133deg,
-            var(--sp-6) 4%,
-            var(--sp-5) 11%,
-            var(--sp-4) 18%,
-            var(--sp-3) 25%,
-            var(--sp-2) 32%,
-            var(--sp-1) 39%,
-            var(--sp-6) 46%),
-        radial-gradient(farthest-corner circle at var(--mx) var(--my),
-            rgba(255, 255, 255, 0.28) 0%,
-            rgba(255, 255, 255, 0.08) 26%,
-            rgba(0, 0, 0, 0.5) 85%);
-    background-size: 320% 320%, 100% 100%;
-    background-position:
-        calc(((var(--bgx) - 50%) * 2.2) + 50%) calc(((var(--bgy) - 50%) * 2.6) + 50%),
-        center;
-    background-blend-mode: exclusion, normal;
-    mix-blend-mode: exclusion;
-    opacity: 0.7;
-    filter: brightness(calc((var(--from-center) * 0.35) + 0.58)) contrast(1.8) saturate(1.1);
-}
-
-/* Illustration Rare (IR): smooth glossy diagonal foil (no heavy etching) */
+/* =========================================================
+   ILLUSTRATION RARE (IR) — Bulbasaur, Ivysaur, Charmander,
+   Charmeleon, Squirtle, Wartortle
+   Smooth glossy vertical sunpillar + diagonal scanline beam
+   ========================================================= */
 .tcg-card[data-foil="ir"] .tcg-card-holo {
-    opacity: calc(var(--card-opacity) * 0.72);
-    filter: brightness(calc((var(--from-center) * 0.28) + 0.56)) contrast(1.85) saturate(0.95);
+    z-index: 3;
+    opacity: var(--card-opacity);
+    mix-blend-mode: color-dodge;
+    clip-path: var(--ir-clip);
+    --space: 5%;
+    --angle: 133deg;
+    background-image:
+        repeating-linear-gradient(0deg,
+            var(--sp-1) calc(var(--space) * 1),
+            var(--sp-2) calc(var(--space) * 2),
+            var(--sp-3) calc(var(--space) * 3),
+            var(--sp-4) calc(var(--space) * 4),
+            var(--sp-5) calc(var(--space) * 5),
+            var(--sp-6) calc(var(--space) * 6),
+            var(--sp-1) calc(var(--space) * 7)),
+        repeating-linear-gradient(var(--angle),
+            #0e152e 0%,
+            hsl(180, 10%, 60%) 3.8%,
+            hsl(180, 29%, 66%) 4.5%,
+            hsl(180, 10%, 60%) 5.2%,
+            #0e152e 10%,
+            #0e152e 12%),
+        radial-gradient(farthest-corner circle at var(--mx) var(--my),
+            hsla(0, 0%, 0%, 0.1) 12%,
+            hsla(0, 0%, 0%, 0.15) 20%,
+            hsla(0, 0%, 0%, 0.25) 120%);
+    background-blend-mode: hue, hard-light, normal;
+    background-size: 200% 700%, 300% 100%, 200% 100%;
+    background-position: 0% var(--bgy), var(--bgx) var(--bgy), var(--bgx) var(--bgy);
+    filter: brightness(0.75) contrast(2.6) saturate(0.65);
 }
 
-.tcg-card[data-foil="ir"] .tcg-card-texture {
-    opacity: calc(var(--card-opacity) * 0.14);
-    background-image: repeating-linear-gradient(125deg,
-            rgba(255, 255, 255, 0) 0px,
-            rgba(255, 255, 255, 0) 6px,
-            rgba(255, 255, 255, 0.16) 7px,
-            rgba(255, 255, 255, 0) 8px);
-    background-position: var(--bgx) var(--bgy);
+.tcg-card[data-foil="ir"] .tcg-card-holo::after {
+    content: "";
+    --space: 5%;
+    --angle: 133deg;
+    background-image:
+        repeating-linear-gradient(0deg,
+            var(--sp-6) calc(var(--space) * 1),
+            var(--sp-1) calc(var(--space) * 2),
+            var(--sp-2) calc(var(--space) * 3),
+            var(--sp-3) calc(var(--space) * 4),
+            var(--sp-4) calc(var(--space) * 5),
+            var(--sp-5) calc(var(--space) * 6),
+            var(--sp-6) calc(var(--space) * 7)),
+        repeating-linear-gradient(var(--angle),
+            #0e152e 0%,
+            hsl(180, 10%, 60%) 3.8%,
+            hsl(180, 29%, 66%) 4.5%,
+            hsl(180, 10%, 60%) 5.2%,
+            #0e152e 10%,
+            #0e152e 12%),
+        radial-gradient(farthest-corner circle at var(--mx) var(--my),
+            hsla(0, 0%, 0%, 0.1) 12%,
+            hsla(0, 0%, 0%, 0.15) 20%,
+            hsla(0, 0%, 0%, 0.25) 120%);
+    background-blend-mode: hue, hard-light, normal;
+    background-size: 200% 400%, 195% 100%, 200% 100%;
+    background-position: 0% var(--bgy), calc(var(--bgx) * -1) calc(var(--bgy) * -1), var(--bgx) var(--bgy);
+    filter: brightness(1) contrast(2.4) saturate(1.7);
     mix-blend-mode: soft-light;
 }
 
+.tcg-card[data-foil="ir"] .tcg-card-texture,
 .tcg-card[data-foil="ir"] .tcg-card-sparkle {
     display: none;
 }
 
-/* Layer 2: Special Illustration Rare (SIR) etched fingerprint/foil ridges */
-.tcg-card-texture {
-    position: absolute;
-    inset: 0;
-    z-index: 4;
-    pointer-events: none;
-    border-radius: inherit;
-    opacity: 0;
+.tcg-card[data-foil="ir"] .tcg-card-glare {
+    z-index: 5;
+    clip-path: var(--ir-clip);
+    background-image: radial-gradient(farthest-corner circle at var(--mx) var(--my),
+            hsl(0, 0%, 100%) 0%,
+            hsl(0, 0%, 0%) 100%);
+    opacity: var(--card-opacity);
+    mix-blend-mode: overlay;
+    filter: brightness(0.9) contrast(1.2);
 }
 
-.tcg-card[data-foil="sir"] .tcg-card-texture {
-    opacity: calc(var(--card-opacity) * 0.62);
+.tcg-card[data-foil="ir"] .tcg-card-glare2 {
+    z-index: 6;
+    background-image: radial-gradient(farthest-corner circle at var(--mx) var(--my),
+            hsl(0, 0%, 100%) 5%,
+            hsl(0, 0%, 0%) 120%);
+    opacity: calc(var(--card-opacity) * var(--from-center));
+    mix-blend-mode: screen;
+    filter: brightness(0.475) contrast(2);
+}
+
+/* =========================================================
+   SPECIAL ILLUSTRATION RARE (SIR) — Venusaur ex,
+   Charizard ex, Blastoise ex
+   15deg pearlescent holo + opposing X-scissor light bars
+   + 3-layer parallax diamond-dust glitter + etched ridges
+   ========================================================= */
+.tcg-card[data-foil="sir"] .tcg-card-sparkle {
+    z-index: 2;
+    background-image: url("../assets/cards/sir-glitter-1.webp");
+    background-size: var(--glitter-size);
+    background-position: center center;
+    background-repeat: repeat;
+    filter: brightness(1) contrast(2) saturate(1.2);
+    mix-blend-mode: plus-lighter;
+    opacity: calc(var(--card-opacity) * (0.2 + var(--from-center) * 0.55));
+    -webkit-mask-image: radial-gradient(circle at var(--mx) var(--my),
+            rgba(0, 0, 0, 1) 0%,
+            rgba(0, 0, 0, 0.72) 38%,
+            rgba(0, 0, 0, 0.25) 75%,
+            rgba(0, 0, 0, 0.12) 100%);
+    mask-image: radial-gradient(circle at var(--mx) var(--my),
+            rgba(0, 0, 0, 1) 0%,
+            rgba(0, 0, 0, 0.72) 38%,
+            rgba(0, 0, 0, 0.25) 75%,
+            rgba(0, 0, 0, 0.12) 100%);
+}
+
+.tcg-card[data-foil="sir"] .tcg-card-sparkle::before,
+.tcg-card[data-foil="sir"] .tcg-card-sparkle::after {
+    content: "";
+    background-size: var(--glitter-size);
+    background-repeat: repeat;
+    filter: brightness(2) contrast(1.2) saturate(2);
+    mix-blend-mode: overlay;
+}
+
+.tcg-card[data-foil="sir"] .tcg-card-sparkle::before {
+    z-index: 2;
+    background-image: url("../assets/cards/sir-glitter-2.webp");
+    background-position:
+        calc(50% + (var(--from-left) * var(--shift)))
+        calc(50% + (var(--from-top) * var(--shift)));
+    opacity: var(--from-top);
+}
+
+.tcg-card[data-foil="sir"] .tcg-card-sparkle::after {
+    z-index: 3;
+    background-image: url("../assets/cards/sir-glitter-3.webp");
+    background-position:
+        calc(50% + (var(--from-left) * var(--shift) * -1))
+        calc(50% + (var(--from-top) * var(--shift) * -1));
+    opacity: calc(var(--from-top) * -1 + 1);
+}
+
+.tcg-card[data-foil="sir"] .tcg-card-holo {
+    z-index: 3;
+    opacity: var(--card-opacity);
     mix-blend-mode: color-dodge;
+    filter: brightness(0.6) contrast(1.5) saturate(1);
+}
+
+.tcg-card[data-foil="sir"] .tcg-card-holo::before {
+    content: "";
+    z-index: 2;
+    background-image: repeating-linear-gradient(15deg,
+            var(--holo),
+            var(--holo),
+            var(--holo));
+    background-position: center center;
+    background-size: 240% 240%;
+    filter: brightness(1) contrast(0.75) saturate(1);
+    mix-blend-mode: overlay;
+}
+
+.tcg-card[data-foil="sir"] .tcg-card-holo::after {
+    content: "";
+    z-index: 3;
+    background-image:
+        linear-gradient(calc(var(--sir-angle) * -0.45),
+            black 24%,
+            #797979 30%,
+            black 36%),
+        linear-gradient(calc(var(--sir-angle) * 0.45),
+            black 24%,
+            #797979 30%,
+            black 36%);
+    background-position:
+        50% calc(var(--bgy) * 1.7),
+        50% calc(var(--bgy) * -1.3);
+    background-size: 300% 300%;
+    background-blend-mode: exclusion;
+    filter: brightness(1) contrast(0.75) saturate(1);
+    mix-blend-mode: hard-light;
+}
+
+/* Fine etched fingerprint/concentric foil ridges */
+.tcg-card[data-foil="sir"] .tcg-card-texture {
+    z-index: 4;
+    opacity: calc(var(--card-opacity) * 0.34);
+    mix-blend-mode: overlay;
     background-image:
         repeating-radial-gradient(ellipse 140% 90% at 50% 42%,
-            rgba(255, 255, 255, 0.24) 0px,
-            rgba(255, 255, 255, 0.02) 1.5px,
+            rgba(255, 255, 255, 0.28) 0px,
+            rgba(255, 255, 255, 0.02) 1.4px,
             transparent 2px,
-            transparent 4.5px),
+            transparent 4.2px),
         repeating-linear-gradient(-38deg,
             rgba(255, 255, 255, 0.16) 0px,
             transparent 1px,
-            transparent 3.5px),
-        repeating-linear-gradient(52deg,
-            rgba(56, 189, 248, 0.14) 0px,
-            rgba(250, 204, 21, 0.12) 1.5px,
-            transparent 2px,
-            transparent 5px);
-    background-size: 160% 160%, 100% 100%, 100% 100%;
+            transparent 3.5px);
+    background-size: 160% 160%, 100% 100%;
     background-position:
-        calc(50% + (var(--from-left) - 0.5) * 14%) calc(50% + (var(--from-top) - 0.5) * 14%),
-        calc(var(--from-left) * 12px) calc(var(--from-top) * 12px),
-        calc(var(--from-left) * -10px) calc(var(--from-top) * 10px);
+        calc(50% + (var(--from-left) - 0.5) * 12%) calc(50% + (var(--from-top) - 0.5) * 12%),
+        calc(var(--from-left) * 10px) calc(var(--from-top) * 10px);
     -webkit-mask-image: radial-gradient(circle at var(--mx) var(--my),
             rgba(0, 0, 0, 1) 0%,
-            rgba(0, 0, 0, 0.68) 28%,
-            rgba(0, 0, 0, 0.18) 62%,
-            rgba(0, 0, 0, 0.04) 100%);
+            rgba(0, 0, 0, 0.65) 30%,
+            rgba(0, 0, 0, 0.12) 68%,
+            transparent 95%);
     mask-image: radial-gradient(circle at var(--mx) var(--my),
             rgba(0, 0, 0, 1) 0%,
-            rgba(0, 0, 0, 0.68) 28%,
-            rgba(0, 0, 0, 0.18) 62%,
-            rgba(0, 0, 0, 0.04) 100%);
-    filter: contrast(1.45) brightness(0.95);
+            rgba(0, 0, 0, 0.65) 30%,
+            rgba(0, 0, 0, 0.12) 68%,
+            transparent 95%);
 }
 
-/* Layer 3: Special Illustration Rare (SIR) twinkling foil micro-glitter */
-.tcg-card-sparkle {
-    position: absolute;
-    inset: 0;
+.tcg-card[data-foil="sir"] .tcg-card-glare {
     z-index: 5;
-    pointer-events: none;
-    border-radius: inherit;
-    opacity: calc(var(--card-opacity) * 0.78);
-    mix-blend-mode: color-dodge;
-    background-image:
-        radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.9) 0px, transparent 1.1px),
-        radial-gradient(circle at 72% 18%, rgba(165, 243, 252, 0.85) 0px, transparent 1.2px),
-        radial-gradient(circle at 46% 78%, rgba(253, 224, 71, 0.85) 0px, transparent 1.1px),
-        radial-gradient(circle at 84% 66%, rgba(244, 114, 182, 0.85) 0px, transparent 1.2px),
-        radial-gradient(circle at 12% 84%, rgba(196, 181, 253, 0.85) 0px, transparent 1px),
-        radial-gradient(circle at 60% 48%, rgba(255, 255, 255, 0.85) 0px, transparent 1px);
-    background-size: 29px 29px, 37px 37px, 43px 43px, 53px 53px, 31px 31px, 41px 41px;
-    background-position:
-        calc(var(--from-left) * 18px) calc(var(--from-top) * 18px),
-        calc(var(--from-left) * -22px) calc(var(--from-top) * 14px),
-        calc(var(--from-left) * 14px) calc(var(--from-top) * -20px),
-        calc(var(--from-left) * -16px) calc(var(--from-top) * -16px),
-        calc(var(--from-left) * 24px) calc(var(--from-top) * -12px),
-        calc(var(--from-left) * -12px) calc(var(--from-top) * 24px);
-    -webkit-mask-image: radial-gradient(circle at var(--mx) var(--my),
-            rgba(0, 0, 0, 1) 0%,
-            rgba(0, 0, 0, 0.55) 26%,
-            rgba(0, 0, 0, 0.08) 58%,
-            transparent 85%);
-    mask-image: radial-gradient(circle at var(--mx) var(--my),
-            rgba(0, 0, 0, 1) 0%,
-            rgba(0, 0, 0, 0.55) 26%,
-            rgba(0, 0, 0, 0.08) 58%,
-            transparent 85%);
+    background-image: radial-gradient(farthest-corner circle at var(--mx) var(--my),
+            hsl(0, 0%, 82%) 10%,
+            hsl(0, 0%, 50%) 70%);
+    opacity: calc(var(--card-opacity) * 0.85);
+    mix-blend-mode: multiply;
+    filter: contrast(1.5);
 }
 
-/* Layer 4: Physical specular glare + far-corner falloff + silver rim catch */
-.tcg-card-glare {
-    position: absolute;
-    inset: 0;
+.tcg-card[data-foil="sir"] .tcg-card-glare2 {
     z-index: 6;
-    pointer-events: none;
-    border-radius: inherit;
-    opacity: calc(var(--card-opacity) * 0.82);
+    background: radial-gradient(farthest-corner circle at var(--mx) var(--my),
+            rgba(255, 255, 255, 0.48) 0%,
+            rgba(255, 255, 255, 0.14) 40%,
+            transparent 80%);
+    opacity: var(--card-opacity);
     mix-blend-mode: overlay;
-    background-image:
-        radial-gradient(farthest-corner circle at var(--mx) var(--my),
-            hsla(0, 0%, 100%, 0.78) 6%,
-            hsla(0, 0%, 100%, 0.36) 22%,
-            hsla(0, 0%, 0%, 0.42) 92%);
+    filter: contrast(0.8);
 }
 
 .tcg-card::after {
@@ -482,7 +569,7 @@
     border-radius: 16px;
     box-shadow:
         var(--sx) var(--sy) 60px rgba(0, 0, 0, 0.78),
-        0 0 28px rgba(56, 189, 248, calc(var(--card-opacity) * 0.12));
+        0 0 26px -4px color-mix(in srgb, var(--card-glow) calc(var(--card-opacity) * 38%), transparent);
     transform-style: preserve-3d;
 }
 

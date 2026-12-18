@@ -9,19 +9,19 @@ const PAGES = [
         title: "Scarlet & Violet 151 — Starter Evolution Wall",
         cards: [
             // Row 1
-            { name: "Bulbasaur", set: "Scarlet & Violet 151", num: "Illustration Rare · #166/165", foil: "ir", img: `${CARD_DIR}Bulbasaur.MEW.166.48531.webp` },
-            { name: "Charizard ex", set: "Scarlet & Violet 151", num: "Special Illustration Rare · #199/165", foil: "sir", img: `${CARD_DIR}Charizard-ex.MEW.199.49520.webp` },
-            { name: "Squirtle", set: "Scarlet & Violet 151", num: "Illustration Rare · #170/165", foil: "ir", img: `${CARD_DIR}Squirtle.MEW.170.48533.webp` },
+            { name: "Bulbasaur", set: "Scarlet & Violet 151", num: "Illustration Rare · #166/165", foil: "ir", type: "grass", img: `${CARD_DIR}Bulbasaur.MEW.166.48531.webp` },
+            { name: "Charizard ex", set: "Scarlet & Violet 151", num: "Special Illustration Rare · #199/165", foil: "sir", type: "fire", img: `${CARD_DIR}Charizard-ex.MEW.199.49520.webp` },
+            { name: "Squirtle", set: "Scarlet & Violet 151", num: "Illustration Rare · #170/165", foil: "ir", type: "water", img: `${CARD_DIR}Squirtle.MEW.170.48533.webp` },
 
             // Row 2
-            { name: "Ivysaur", set: "Scarlet & Violet 151", num: "Illustration Rare · #167/165", foil: "ir", img: `${CARD_DIR}Ivysaur.MEW.167.49498.webp` },
-            { name: "Charmeleon", set: "Scarlet & Violet 151", num: "Illustration Rare · #169/165", foil: "ir", img: `${CARD_DIR}Charmeleon.MEW.169.49499.webp` },
-            { name: "Wartortle", set: "Scarlet & Violet 151", num: "Illustration Rare · #171/165", foil: "ir", img: `${CARD_DIR}Wartortle.MEW.171.49500.webp` },
+            { name: "Ivysaur", set: "Scarlet & Violet 151", num: "Illustration Rare · #167/165", foil: "ir", type: "grass", img: `${CARD_DIR}Ivysaur.MEW.167.49498.webp` },
+            { name: "Charmeleon", set: "Scarlet & Violet 151", num: "Illustration Rare · #169/165", foil: "ir", type: "fire", img: `${CARD_DIR}Charmeleon.MEW.169.49499.webp` },
+            { name: "Wartortle", set: "Scarlet & Violet 151", num: "Illustration Rare · #171/165", foil: "ir", type: "water", img: `${CARD_DIR}Wartortle.MEW.171.49500.webp` },
 
             // Row 3
-            { name: "Venusaur ex", set: "Scarlet & Violet 151", num: "Special Illustration Rare · #198/165", foil: "sir", img: `${CARD_DIR}Venusaur-ex.MEW.198.49519.webp` },
-            { name: "Charmander", set: "Scarlet & Violet 151", num: "Illustration Rare · #168/165", foil: "ir", img: `${CARD_DIR}Charmander.MEW.167.48532.webp` },
-            { name: "Blastoise ex", set: "Scarlet & Violet 151", num: "Special Illustration Rare · #200/165", foil: "sir", img: `${CARD_DIR}Blastoise-ex.MEW.200.49349.webp` }
+            { name: "Venusaur ex", set: "Scarlet & Violet 151", num: "Special Illustration Rare · #198/165", foil: "sir", type: "grass", img: `${CARD_DIR}Venusaur-ex.MEW.198.49519.webp` },
+            { name: "Charmander", set: "Scarlet & Violet 151", num: "Illustration Rare · #168/165", foil: "ir", type: "fire", img: `${CARD_DIR}Charmander.MEW.167.48532.webp` },
+            { name: "Blastoise ex", set: "Scarlet & Violet 151", num: "Special Illustration Rare · #200/165", foil: "sir", type: "water", img: `${CARD_DIR}Blastoise-ex.MEW.200.49349.webp` }
         ]
     }
 ];
@@ -121,6 +121,8 @@ function createHoloController(target, boundsEl, { maxTiltX = 0, maxTiltY = 0, re
         target.style.setProperty("--from-left", px.toFixed(3));
         target.style.setProperty("--from-top", py.toFixed(3));
         target.style.setProperty("--card-opacity", state.op.toFixed(3));
+        target.style.setProperty("--sir-angle", `${(dx * 55).toFixed(2)}deg`);
+        target.style.setProperty("--shift", `${maxTiltY > 10 ? 3 : 2}px`);
 
         if (!prefersReducedMotion && (maxTiltX || maxTiltY)) {
             const rotY = dx * maxTiltY * 2;
@@ -211,6 +213,7 @@ function openInspect(card, slot) {
     if (pulledSlot) pulledSlot.classList.add("is-pulled");
 
     inspectCard.dataset.foil = card.foil || "ir";
+    inspectCard.dataset.type = card.type || "";
     if (inspectController) inspectController.reset(true);
     buildCardArt(inspectArt, card);
 
@@ -255,6 +258,7 @@ function renderPage(index) {
         const cardEl = document.createElement("div");
         cardEl.className = "tcg-card";
         cardEl.dataset.foil = card.foil || "ir";
+        cardEl.dataset.type = card.type || "";
 
         const art = document.createElement("div");
         art.className = "tcg-card-art";
@@ -268,8 +272,10 @@ function renderPage(index) {
         sparkle.className = "tcg-card-sparkle";
         const glare = document.createElement("div");
         glare.className = "tcg-card-glare";
+        const glare2 = document.createElement("div");
+        glare2.className = "tcg-card-glare2";
 
-        cardEl.append(art, holo, texture, sparkle, glare);
+        cardEl.append(art, holo, texture, sparkle, glare, glare2);
         createHoloController(cardEl, slot, { maxTiltX: 5, maxTiltY: 6, restOpacity: 0 });
         slot.appendChild(cardEl);
 
