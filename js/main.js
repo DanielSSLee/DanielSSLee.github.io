@@ -31,23 +31,36 @@ allCards.forEach((card, index) => {
 
 // 2. Quick-Preview Modal & Hash Sync
 function openCardModal(card) {
-    document.getElementById("modalTitle").textContent = card.dataset.title;
-    document.getElementById("modalTags").textContent = card.dataset.tags;
-    document.getElementById("modalSummary").textContent = card.dataset.summary;
+    document.getElementById("modalTitle").textContent = card.dataset.title || "";
+    document.getElementById("modalTags").textContent = card.dataset.tags || "";
+    document.getElementById("modalSummary").textContent = card.dataset.summary || "";
 
     const fullPageLink = document.getElementById("modalFullPageLink");
-    fullPageLink.href = card.dataset.page;
-    if (card.dataset.page.startsWith("http")) {
-        fullPageLink.textContent = "Open in New Tab ↗";
-        fullPageLink.target = "_blank";
-        fullPageLink.rel = "noopener noreferrer";
+    if (card.dataset.page) {
+        fullPageLink.hidden = false;
+        fullPageLink.href = card.dataset.page;
+        if (card.dataset.page.startsWith("http")) {
+            fullPageLink.textContent = "Open in New Tab ↗";
+            fullPageLink.target = "_blank";
+            fullPageLink.rel = "noopener noreferrer";
+        } else {
+            fullPageLink.textContent = "Read Full Write-up →";
+            fullPageLink.removeAttribute("target");
+            fullPageLink.removeAttribute("rel");
+        }
     } else {
-        fullPageLink.textContent = "Read Full Write-up →";
-        fullPageLink.removeAttribute("target");
-        fullPageLink.removeAttribute("rel");
+        fullPageLink.hidden = true;
+        fullPageLink.removeAttribute("href");
     }
 
-    document.getElementById("modalRepoLink").href = card.dataset.repo;
+    const repoLink = document.getElementById("modalRepoLink");
+    if (card.dataset.repo) {
+        repoLink.hidden = false;
+        repoLink.href = card.dataset.repo;
+    } else {
+        repoLink.hidden = true;
+        repoLink.removeAttribute("href");
+    }
 
     const bulletsList = document.getElementById("modalBullets");
     bulletsList.innerHTML = "";
@@ -193,3 +206,23 @@ document.addEventListener("keydown", (e) => {
         closeMouseCollection();
     }
 });
+
+// 6. Projects Page Category Filter
+const filterBtns = document.querySelectorAll(".filter-btn[data-project-filter]");
+const projectEntries = document.querySelectorAll(".project-entry[data-category]");
+if (filterBtns.length && projectEntries.length) {
+    filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const filter = btn.dataset.projectFilter;
+            filterBtns.forEach((other) => {
+                const isActive = other === btn;
+                other.classList.toggle("active", isActive);
+                other.setAttribute("aria-pressed", String(isActive));
+            });
+            projectEntries.forEach((entry) => {
+                const match = filter === "all" || entry.dataset.category === filter;
+                entry.hidden = !match;
+            });
+        });
+    });
+}

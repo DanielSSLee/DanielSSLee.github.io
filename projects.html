@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Projects — Seung Sik Lee</title>
+    <link rel="stylesheet" href="css/style.css?v=10" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet" />
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="nav-brand">
+            <a href="index.html" class="brand-name">← Daniel Lee</a>
+            <span class="nav-location">Projects</span>
+        </div>
+        <nav class="nav-links">
+            <a href="projects.html" aria-current="page">Projects</a>
+            <a href="index.html#hobbies">Hobbies</a>
+            <a href="binder.html">Binder</a>
+            <a href="index.html#stack">Stack</a>
+            <a href="https://github.com/DanielSSLee" target="_blank" rel="noopener">GitHub ↗</a>
+        </nav>
+    </header>
+
+    <main class="container projects-container">
+        <div class="projects-header">
+            <div>
+                <p class="eyebrow">Work &amp; Hobby Builds</p>
+                <h1>Projects</h1>
+                <p class="subtitle">
+                    Factory systems built for live operations alongside self-hosted tools and hobby builds.
+                </p>
+            </div>
+            <div class="project-filters" role="group" aria-label="Filter projects by category">
+                <button type="button" class="filter-btn active" data-project-filter="all" aria-pressed="true">All
+                    (4)</button>
+                <button type="button" class="filter-btn" data-project-filter="work" aria-pressed="false">Work
+                    (1)</button>
+                <button type="button" class="filter-btn" data-project-filter="hobby" aria-pressed="false">Hobby
+                    (3)</button>
+            </div>
+        </div>
+
+        <div class="projects-list">
+            <!-- WORK: CMMS PLATFORM -->
+            <article class="card project-entry" id="cmms" data-category="work">
+                <div class="project-entry-top">
+                    <span class="card-label">Factory Systems</span>
+                    <span class="category-badge badge-work">Work · US Modules</span>
+                </div>
+                <h2>CMMS Platform &amp; Factory Operations</h2>
+                <p class="tech-line">FastAPI • SQLAlchemy • PostgreSQL • MQTT • Docker Compose</p>
+                <p class="card-desc">
+                    Self-hosted Computerized Maintenance Management System built to track factory-floor assets,
+                    work orders, preventive maintenance schedules, and real-time equipment telemetry.
+                </p>
+
+                <div class="arch-flow" aria-label="CMMS System Architecture">
+                    <span class="arch-node">USB / Ethernet Scanners</span>
+                    <span class="arch-arrow" aria-hidden="true">→</span>
+                    <span class="arch-node">FastAPI + SQLAlchemy</span>
+                    <span class="arch-arrow" aria-hidden="true">→</span>
+                    <span class="arch-node">PostgreSQL</span>
+                    <span class="arch-arrow" aria-hidden="true">+</span>
+                    <span class="arch-node">MQTT Telemetry</span>
+                    <span class="arch-arrow" aria-hidden="true">·</span>
+                    <span class="arch-node">Docker Compose</span>
+                </div>
+
+                <ul class="modal-bullets">
+                    <li><strong>Data Layer:</strong> Designed relational PostgreSQL schema with SQLAlchemy ORM and
+                        FastAPI REST endpoints.</li>
+                    <li><strong>Floor Hardware:</strong> Migrated floor stations from legacy serial/UART scanners to
+                        USB/Ethernet barcode scanners for reliable local configuration.</li>
+                    <li><strong>Deployment:</strong> Containerized multi-service stack via Docker Compose with MQTT
+                        broker integration for zero-downtime updates.</li>
+                </ul>
+
+                <div class="project-entry-actions">
+                    <a href="projects/cmms.html" class="btn btn-primary">CMMS Write-up →</a>
+                    <a href="https://github.com/DanielSSLee" target="_blank" rel="noopener"
+                        class="btn btn-secondary">View GitHub ↗</a>
+                </div>
+            </article>
+
+            <!-- HOBBY: MUHAN MAESU -->
+            <article class="card project-entry" id="muhan-maesu" data-category="hobby">
+                <div class="project-entry-top">
+                    <span class="card-label">Quantitative Trading</span>
+                    <span class="category-badge badge-hobby">Hobby · Live App</span>
+                </div>
+                <h2>Muhan Maesu (무한매수) Trading Tracker</h2>
+                <p class="tech-line">Alpaca API • Render • Live Web App</p>
+                <p class="card-desc">
+                    Position and strategy tracker for 라오어 무한매수 (Muhan Maesu) with candlestick charting and
+                    side order-history tracking, hosted on Render and embeddable inside the portfolio modal.
+                </p>
+
+                <ul class="modal-bullets">
+                    <li><strong>Strategy Tracking:</strong> Monitors split-buy cycles, average cost basis, and
+                        live Alpaca account buying power.</li>
+                    <li><strong>Interactive View:</strong> Renders at full desktop width inside the homepage quick-view
+                        modal or as a standalone web app.</li>
+                </ul>
+
+                <div class="project-entry-actions">
+                    <a href="https://muhan-maesu.onrender.com/" target="_blank" rel="noopener"
+                        class="btn btn-primary">Open Live App ↗</a>
+                    <a href="index.html#muhan-maesu" class="btn btn-secondary">Open in Modal →</a>
+                </div>
+            </article>
+
+            <!-- HOBBY: DISCORD BOT & PI 5 -->
+            <article class="card project-entry" id="bot" data-category="hobby">
+                <div class="project-entry-top">
+                    <span class="card-label">Self-Hosted Linux</span>
+                    <span class="category-badge badge-hobby">Hobby · Raspberry Pi 5</span>
+                </div>
+                <h2>Discord Bot &amp; Raspberry Pi 5 Node</h2>
+                <p class="tech-line">Python • Discord API • Raspberry Pi 5 (dapeberrypi) • SSH / Git • systemd</p>
+                <p class="card-desc">
+                    Custom Discord automation bot running continuously on a dedicated Raspberry Pi 5 server
+                    (<code>dapeberrypi</code>), handling channel automation, webhooks, and scheduled tasks.
+                </p>
+
+                <ul class="modal-bullets">
+                    <li><strong>Deployment Workflow:</strong> Git-driven updates pushed over SSH directly onto the Pi 5
+                        node.</li>
+                    <li><strong>Automation:</strong> Handles channel moderation, webhook notifications, and scheduled
+                        command tasks.</li>
+                    <li><strong>Supervision:</strong> Runs as an isolated <code>systemd</code> service with persistent
+                        logging and automatic restarts.</li>
+                </ul>
+
+                <div class="project-entry-actions">
+                    <a href="https://github.com/DanielSSLee/discord-bot" target="_blank" rel="noopener"
+                        class="btn btn-primary">View GitHub ↗</a>
+                </div>
+            </article>
+
+            <!-- HOBBY: POKEMON TCG BINDER -->
+            <article class="card project-entry" id="binder" data-category="hobby">
+                <div class="project-entry-top">
+                    <span class="card-label">Frontend &amp; CSS 3D</span>
+                    <span class="category-badge badge-hobby">Hobby · Interactive Showcase</span>
+                </div>
+                <h2>Pokémon TCG 151 Interactive Binder</h2>
+                <p class="tech-line">HTML • CSS 3D &amp; Blend Modes • Vanilla JS</p>
+                <p class="card-desc">
+                    Interactive 3×3 Scarlet &amp; Violet 151 starter evolution binder featuring distinct Illustration
+                    Rare (IR) and Special Illustration Rare (SIR) holographic foil shaders and spring-physics 3D
+                    inspection.
+                </p>
+
+                <ul class="modal-bullets">
+                    <li><strong>Foil Architecture:</strong> Smooth vertical sunpillar + diagonal beam holo on IRs vs.
+                        opposing metallic X-scissor light bars, 3-layer parallax diamond-dust glitter, and etched ridges
+                        on SIRs.</li>
+                    <li><strong>Spring Physics:</strong> Pointer-driven <code>requestAnimationFrame</code> tilt, glare,
+                        and dynamic shadows inside a slide-out 3D inspect overlay.</li>
+                </ul>
+
+                <div class="project-entry-actions">
+                    <a href="binder.html" class="btn btn-primary">Open Binder →</a>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <script src="js/main.js?v=7"></script>
+</body>
+
+</html>

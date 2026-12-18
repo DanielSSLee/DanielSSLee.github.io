@@ -4,76 +4,71 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Projects &amp; Hobbies Deep-Dive — Seung Sik Lee</title>
-    <link rel="stylesheet" href="../css/style.css?v=8" />
+    <title>CMMS Platform — Seung Sik Lee</title>
+    <link rel="stylesheet" href="../css/style.css?v=10" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet" />
 </head>
 
 <body>
     <header class="navbar">
         <div class="nav-brand">
-            <a href="../index.html" class="brand-name">← Back to Overview</a>
+            <a href="../projects.html" class="brand-name">← All Projects</a>
+            <span class="nav-location">Work Case Study</span>
         </div>
         <nav class="nav-links">
-            <a href="#cmms">CMMS</a>
-            <a href="#bot">Pi 5 Bot</a>
-            <a href="#hobbies">Hobbies</a>
+            <a href="../index.html">Overview</a>
+            <a href="../projects.html">Projects</a>
+            <a href="../binder.html">Binder</a>
+            <a href="https://github.com/DanielSSLee" target="_blank" rel="noopener">GitHub ↗</a>
         </nav>
     </header>
 
-    <main class="container">
-        <article class="card span-3" id="cmms" style="margin-bottom: 1.5rem;">
-            <span class="card-label">Backend &amp; Factory Systems</span>
-            <h1 style="margin: 0.4rem 0;">CMMS Platform &amp; Factory Operations</h1>
+    <main class="container projects-container">
+        <article class="card project-entry" id="cmms">
+            <div class="project-entry-top">
+                <span class="card-label">Backend &amp; Factory Systems</span>
+                <span class="category-badge badge-work">Work · US Modules</span>
+            </div>
+            <h1 style="margin: 0.35rem 0 0.3rem;">CMMS Platform &amp; Factory Operations</h1>
             <p class="tech-line">FastAPI • SQLAlchemy • PostgreSQL • Docker Compose • MQTT</p>
-            <p class="card-desc" style="margin-bottom: 1rem;">
-                Self-hosted CMMS for US Modules—tracking equipment health, work orders, and floor scans in real time.
+            <p class="card-desc">
+                Self-hosted Computerized Maintenance Management System built for live factory-floor operations at US
+                Modules—tracking equipment health, preventive maintenance schedules, work orders, and barcode scan
+                events in real time.
             </p>
+
+            <div class="arch-flow" aria-label="CMMS System Architecture">
+                <span class="arch-node">USB / Ethernet Scanners</span>
+                <span class="arch-arrow" aria-hidden="true">→</span>
+                <span class="arch-node">FastAPI + SQLAlchemy</span>
+                <span class="arch-arrow" aria-hidden="true">→</span>
+                <span class="arch-node">PostgreSQL</span>
+                <span class="arch-arrow" aria-hidden="true">+</span>
+                <span class="arch-node">MQTT Telemetry</span>
+                <span class="arch-arrow" aria-hidden="true">·</span>
+                <span class="arch-node">Docker Compose</span>
+            </div>
+
             <ul class="modal-bullets">
                 <li><strong>Scanner Architecture:</strong> Transitioned floor stations from legacy serial/UART scanners
                     to USB/Ethernet scanners for reliable local configuration and direct CMMS ingestion.</li>
                 <li><strong>Data Layer:</strong> PostgreSQL relational schema managed through SQLAlchemy models and
                     FastAPI REST endpoints.</li>
                 <li><strong>Deployment:</strong> Multi-container Docker Compose stack with MQTT broker integration for
-                    floor telemetry.</li>
+                    floor telemetry and zero-downtime updates.</li>
             </ul>
-        </article>
 
-        <article class="card span-3" id="bot" style="margin-bottom: 1.5rem;">
-            <span class="card-label">Linux &amp; Automation</span>
-            <h2 style="margin: 0.4rem 0;">Discord Server Automation on Raspberry Pi 5</h2>
-            <p class="tech-line">Python • Discord API • Linux (dapeberrypi)</p>
-            <p class="card-desc">
-                Discord bot pushed over Git/SSH to my Raspberry Pi 5 (dapeberrypi) for channel automation and scheduled
-                tasks.
-            </p>
-        </article>
-
-        <article class="card span-3" id="hobbies">
-            <span class="card-label">Hobbies &amp; Desk Setup</span>
-            <h2 style="margin: 0.4rem 0;">Desk Setup, Custom Gear &amp; 3D Printing</h2>
-            <p class="tech-line">9800X3D • RTX 5080 • Venom60HE RGB • Creality SPARKX i8</p>
-            <p class="card-desc" style="margin-bottom: 1rem;">
-                Personal desktop rig, custom Hall Effect keyboard tuning, ultralight mouse rotation, and multicolor 3D
-                printing.
-            </p>
-            <ul class="modal-bullets">
-                <li><strong>PC Rig:</strong> AMD Ryzen 7 9800X3D, NVIDIA RTX 5080, 64GB DDR5.</li>
-                <li><strong>Keyboard:</strong> Custom Geonworks Venom60HE RGB (60% Hall Effect, 8KHz polling, Rapid
-                    Trigger).</li>
-                <li><strong>3D Printer:</strong> Creality SPARKX i8 with QuarTeks 4-color hotend (currently shipping).
-                </li>
-                <li><strong>Mouse Rotation:</strong> Pulsar X2F CrazyLight (87.5 × 61.1 × 31.6 mm, 29g — fast-paced
-                    tracking, Overwatch), Finalmouse SLX Achilles — Son of Peleus (124.8 × 58.9 × 39.5 mm, 38g — tac
-                    FPS, CS2 &amp; Valorant), and WLmouse Beast X Mini — Sky Blue &amp; Pink (116.0 × 58.0 × 35.0 mm,
-                    34g — general use &amp; other games) — <a
-                        href="https://www.eloshapes.com/mouse/compare?p=pulsar-x2f-crazylight-vs.-wlmouse-beast-x-mini-vs.-finalmouse-starlight-x"
-                        target="_blank" rel="noopener" style="color: var(--accent-primary);">compare on EloShapes</a>.
-                </li>
-            </ul>
+            <div class="project-entry-actions">
+                <a href="../projects.html" class="btn btn-primary">← Back to Projects</a>
+                <a href="https://github.com/DanielSSLee" target="_blank" rel="noopener"
+                    class="btn btn-secondary">View GitHub ↗</a>
+            </div>
         </article>
     </main>
-
-    <script src="../js/main.js?v=6"></script>
 </body>
 
 </html>
