@@ -5,7 +5,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Seung Sik Lee — Computer Engineer</title>
-    <link rel="stylesheet" href="css/style.css?v=8" />
+    <link rel="stylesheet" href="css/style.css?v=9" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -22,6 +22,7 @@
         <nav class="nav-links">
             <a href="#projects">Projects</a>
             <a href="#hobbies">Hobbies</a>
+            <a href="binder.html">Binder</a>
             <a href="#stack">Stack</a>
             <a href="https://github.com/DanielSSLee" target="_blank" rel="noopener">GitHub ↗</a>
         </nav>
@@ -200,26 +201,51 @@
                 </div>
             </section>
 
-            <!-- TECH STACK & LINKS (Span 1) -->
-            <section class="card stack-card span-1" id="stack">
+            <!-- POKÉMON TCG BINDER PREVIEW (Span 1) -->
+            <a class="card binder-preview-card span-1" id="binder" href="binder.html">
+                <div class="card-header">
+                    <span class="card-label">Collection</span>
+                    <span class="expand-hint">Open Binder →</span>
+                </div>
+                <div class="binder-fan" aria-hidden="true">
+                    <img class="binder-fan-card fan-left" src="assets/cards/Venusaur-ex.MEW.198.49519.webp" alt=""
+                        loading="lazy" />
+                    <img class="binder-fan-card fan-center" src="assets/cards/Charizard-ex.MEW.199.49520.webp" alt=""
+                        loading="lazy" />
+                    <img class="binder-fan-card fan-right" src="assets/cards/Blastoise-ex.MEW.200.49349.webp" alt=""
+                        loading="lazy" />
+                </div>
+                <div class="binder-preview-body">
+                    <h2>Pokémon TCG Binder</h2>
+                    <p class="tech-line">SV151 • 9 Cards • IR &amp; SIR</p>
+                    <p class="card-desc">
+                        Click to inspect the Scarlet &amp; Violet 151 starter evolution wall in 3D.
+                    </p>
+                </div>
+            </a>
+
+            <!-- TECH STACK & LINKS (Span 3) -->
+            <section class="card stack-card span-3" id="stack">
                 <div class="card-header">
                     <span class="card-label">Core Toolkit</span>
                 </div>
                 <h2>Tech Stack</h2>
-                <div class="pill-group">
-                    <span class="pill">Python</span>
-                    <span class="pill">FastAPI</span>
-                    <span class="pill">PostgreSQL</span>
-                    <span class="pill">SQLAlchemy</span>
-                    <span class="pill">Docker</span>
-                    <span class="pill">OpenCV</span>
-                    <span class="pill">MQTT</span>
-                    <span class="pill">Linux / Git</span>
-                    <span class="pill">Power BI</span>
-                </div>
-                <div class="card-footer-links">
-                    <a href="https://github.com/DanielSSLee" target="_blank" rel="noopener">GitHub ↗</a>
-                    <a href="mailto:seungsik.daniel.lee@gmail.com">Email ↗</a>
+                <div class="stack-row">
+                    <div class="pill-group">
+                        <span class="pill">Python</span>
+                        <span class="pill">FastAPI</span>
+                        <span class="pill">PostgreSQL</span>
+                        <span class="pill">SQLAlchemy</span>
+                        <span class="pill">Docker</span>
+                        <span class="pill">OpenCV</span>
+                        <span class="pill">MQTT</span>
+                        <span class="pill">Linux / Git</span>
+                        <span class="pill">Power BI</span>
+                    </div>
+                    <div class="card-footer-links">
+                        <a href="https://github.com/DanielSSLee" target="_blank" rel="noopener">GitHub ↗</a>
+                        <a href="mailto:seungsik.daniel.lee@gmail.com">Email ↗</a>
+                    </div>
                 </div>
             </section>
         </div>

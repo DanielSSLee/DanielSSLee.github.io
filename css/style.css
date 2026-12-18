@@ -777,6 +777,109 @@ body::before {
     box-shadow: 0 0 8px rgba(225, 29, 72, 0.45);
 }
 
+/* Compact Pokémon TCG Binder Preview Card */
+.binder-preview-card {
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+.binder-preview-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--border-hover);
+    background: var(--bg-surface-elevated);
+}
+
+.binder-preview-card:active {
+    transform: translateY(0);
+}
+
+.binder-preview-card:hover .expand-hint {
+    color: var(--accent-primary);
+}
+
+.binder-fan {
+    position: relative;
+    height: 148px;
+    margin: 0.25rem 0 1rem;
+    border-radius: 12px;
+    background: radial-gradient(circle at 50% 60%, rgba(255, 255, 255, 0.055), transparent 72%), var(--bg-pill);
+    border: 1px solid var(--border-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.binder-fan-card {
+    position: absolute;
+    width: 76px;
+    aspect-ratio: 2.5 / 3.5;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.65);
+    transition: transform 240ms var(--ease-out-expo), box-shadow 240ms ease;
+}
+
+.fan-left {
+    transform: translateX(-34px) translateY(6px) rotate(-11deg);
+    z-index: 1;
+}
+
+.fan-center {
+    transform: translateY(-2px);
+    z-index: 2;
+}
+
+.fan-right {
+    transform: translateX(34px) translateY(6px) rotate(11deg);
+    z-index: 1;
+}
+
+.binder-preview-card:hover .fan-left {
+    transform: translateX(-48px) translateY(4px) rotate(-16deg);
+}
+
+.binder-preview-card:hover .fan-center {
+    transform: translateY(-8px) scale(1.04);
+    box-shadow: 0 16px 30px rgba(0, 0, 0, 0.75);
+}
+
+.binder-preview-card:hover .fan-right {
+    transform: translateX(48px) translateY(4px) rotate(16deg);
+}
+
+.binder-preview-body .tech-line {
+    margin-bottom: 0.5rem;
+}
+
+/* Horizontal Tech Stack strip when spanning full width */
+.stack-card.span-3 .stack-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+    margin-top: 0.5rem;
+}
+
+.stack-card.span-3 .pill-group {
+    margin: 0;
+}
+
+.stack-card.span-3 .card-footer-links {
+    padding-top: 0;
+    border-top: 0;
+    flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .binder-fan-card {
+        transition: none;
+    }
+}
+
 /* Staggered Entrance Choreography (Respects Reduced Motion) */
 @media (prefers-reduced-motion: no-preference) {
     .bento-grid .card {
@@ -802,6 +905,7 @@ body::before {
 @media (max-width: 900px) {
     .bento-grid {
         grid-template-columns: repeat(2, 1fr);
+        grid-auto-flow: dense;
     }
 
     .span-3,

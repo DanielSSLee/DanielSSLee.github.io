@@ -45,27 +45,8 @@
     background: #141418;
     border: 1px solid var(--border-hover);
     border-radius: 20px;
-    padding: 1.25rem 1.25rem 1.25rem 2.25rem;
+    padding: 1.25rem;
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), var(--inner-highlight);
-}
-
-.binder-rings {
-    position: absolute;
-    left: 0.65rem;
-    top: 15%;
-    bottom: 15%;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    pointer-events: none;
-}
-
-.binder-rings span {
-    width: 14px;
-    height: 36px;
-    border-radius: 999px;
-    background: linear-gradient(90deg, #27272a, #52525b, #18181b);
-    border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .binder-page {
@@ -615,7 +596,7 @@
     }
 
     .binder-cover {
-        padding: 0.65rem 0.65rem 0.65rem 1.45rem;
+        padding: 0.65rem;
     }
 }
 
