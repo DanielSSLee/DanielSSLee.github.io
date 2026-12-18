@@ -1,62 +1,34 @@
 const CARD_DIR = "assets/cards/";
 
+// Row-major order for a 3-column binder page:
+// Col 1 (left):   Bulbasaur -> Ivysaur -> Venusaur ex
+// Col 2 (middle): Charizard ex -> Charmeleon -> Charmander
+// Col 3 (right):  Squirtle -> Wartortle -> Blastoise ex
 const PAGES = [
     {
-        title: "Page 1 — Mega Evolution Grails",
+        title: "Scarlet & Violet 151 — Starter Evolution Wall",
         cards: [
-            { name: "Mega Charizard X ex", set: "Phantasmal Flames", num: "SIR · #125/094", foil: "sir", img: `${CARD_DIR}Mega-Charizard-X-ex.PFL.125.59730.webp` },
-            { name: "Mega Gardevoir ex", set: "Mega Evolution Base", num: "SIR · #178", foil: "sir", img: `${CARD_DIR}Mega-Gardevoir-ex.MEG.178.59436.webp` },
-            { name: "Mega Lucario ex", set: "Mega Evolution Base", num: "SIR · #179", foil: "sir", img: `${CARD_DIR}Mega-Lucario-ex.MEG.179.59437.webp` },
-            { name: "Mega Darkrai ex", set: "Pitch Black", num: "SIR", foil: "dark", img: "" },
-            { name: "Mega Charizard X", set: "Phantasmal Flames", num: "Gold · #130/094", foil: "gold", img: `${CARD_DIR}Mega-Charizard-X-ex.PFL.130.59735.webp` },
-            { name: "Mega Charizard Y", set: "Ascended Heroes", num: "Gold · #294", foil: "gold", img: `${CARD_DIR}Mega-Charizard-Y-ex.ASC.294.60561.webp` },
-            { name: "Mega Dragonite", set: "Mega Evolution", num: "Gold Hyper Rare", foil: "gold", img: "" },
-            { name: "Mega Lucario ex", set: "Mega Evolution", num: "Gold · #188", foil: "gold", img: `${CARD_DIR}Mega-Lucario-ex.MEG.188.59446.webp` },
-            { name: "Mega Gardevoir ex", set: "Mega Evolution", num: "Gold · #187", foil: "gold", img: `${CARD_DIR}Mega-Gardevoir-ex.MEG.187.59445.webp` }
+            // Row 1
+            { name: "Bulbasaur", set: "Scarlet & Violet 151", num: "Illustration Rare · #166/165", foil: "ir", img: `${CARD_DIR}Bulbasaur.MEW.166.48531.webp` },
+            { name: "Charizard ex", set: "Scarlet & Violet 151", num: "Special Illustration Rare · #199/165", foil: "sir", img: `${CARD_DIR}Charizard-ex.MEW.199.49520.webp` },
+            { name: "Squirtle", set: "Scarlet & Violet 151", num: "Illustration Rare · #170/165", foil: "ir", img: `${CARD_DIR}Squirtle.MEW.170.48533.webp` },
+
+            // Row 2
+            { name: "Ivysaur", set: "Scarlet & Violet 151", num: "Illustration Rare · #167/165", foil: "ir", img: `${CARD_DIR}Ivysaur.MEW.167.49498.webp` },
+            { name: "Charmeleon", set: "Scarlet & Violet 151", num: "Illustration Rare · #169/165", foil: "ir", img: `${CARD_DIR}Charmeleon.MEW.169.49499.webp` },
+            { name: "Wartortle", set: "Scarlet & Violet 151", num: "Illustration Rare · #171/165", foil: "ir", img: `${CARD_DIR}Wartortle.MEW.171.49500.webp` },
+
+            // Row 3
+            { name: "Venusaur ex", set: "Scarlet & Violet 151", num: "Special Illustration Rare · #198/165", foil: "sir", img: `${CARD_DIR}Venusaur-ex.MEW.198.49519.webp` },
+            { name: "Charmander", set: "Scarlet & Violet 151", num: "Illustration Rare · #168/165", foil: "ir", img: `${CARD_DIR}Charmander.MEW.167.48532.webp` },
+            { name: "Blastoise ex", set: "Scarlet & Violet 151", num: "Special Illustration Rare · #200/165", foil: "sir", img: `${CARD_DIR}Blastoise-ex.MEW.200.49349.webp` }
         ]
-    },
-    {
-        title: "Page 2 — Prismatic Evolutions God Pack",
-        cards: [
-            { name: "Leafeon ex", set: "Prismatic Evolutions", num: "SIR · #144/131", foil: "sir", img: `${CARD_DIR}Leafeon-ex.PRE.144.55701.webp` },
-            { name: "Flareon ex", set: "Prismatic Evolutions", num: "SIR · #146/131", foil: "sir", img: `${CARD_DIR}Flareon-ex.PRE.146.55702.webp` },
-            { name: "Vaporeon ex", set: "Prismatic Evolutions", num: "SIR · #149/131", foil: "sir", img: `${CARD_DIR}Vaporeon-ex.PRE.149.55704.webp` },
-            { name: "Glaceon ex", set: "Prismatic Evolutions", num: "SIR · #150/131", foil: "sir", img: `${CARD_DIR}Glaceon-ex.PRE.150.55705.webp` },
-            { name: "Jolteon ex", set: "Prismatic Evolutions", num: "SIR · #153/131", foil: "sir", img: `${CARD_DIR}Jolteon-ex.PRE.153.55511.webp` },
-            { name: "Espeon ex", set: "Prismatic Evolutions", num: "SIR · #155/131", foil: "sir", img: `${CARD_DIR}Espeon-ex.PRE.155.55453.webp` },
-            { name: "Sylveon ex", set: "Prismatic Evolutions", num: "SIR · #156/131", foil: "sir", img: `${CARD_DIR}Sylveon-ex.PRE.156.55707.webp` },
-            { name: "Umbreon ex", set: "Prismatic Evolutions", num: "SIR · #161/131", foil: "dark", img: `${CARD_DIR}Umbreon-ex.PRE.161.55456.webp` },
-            { name: "Eevee ex", set: "Prismatic Evolutions", num: "SIR · #167/131", foil: "sir", img: `${CARD_DIR}Eevee-ex.PRE.167.55714.webp` }
-        ]
-    },
-    {
-        title: "Page 3 — Scarlet & Violet 151 Starters",
-        cards: [
-            { name: "Bulbasaur", set: "Scarlet & Violet 151", num: "IR · #166/165", foil: "sir", img: `${CARD_DIR}Bulbasaur.MEW.166.48531.webp` },
-            { name: "Ivysaur", set: "Scarlet & Violet 151", num: "IR · #167/165", foil: "sir", img: `${CARD_DIR}Ivysaur.MEW.167.49498.webp` },
-            { name: "Venusaur ex", set: "Scarlet & Violet 151", num: "SIR · #198/165", foil: "sir", img: `${CARD_DIR}Venusaur-ex.MEW.198.49519.webp` },
-            { name: "Charmander", set: "Scarlet & Violet 151", num: "IR · #168/165", foil: "sir", img: `${CARD_DIR}Charmander.MEW.167.48532.webp` },
-            { name: "Charmeleon", set: "Scarlet & Violet 151", num: "IR · #169/165", foil: "sir", img: `${CARD_DIR}Charmeleon.MEW.169.49499.webp` },
-            { name: "Charizard ex", set: "Scarlet & Violet 151", num: "SIR · #199/165", foil: "sir", img: `${CARD_DIR}Charizard-ex.MEW.199.49520.webp` },
-            { name: "Squirtle", set: "Scarlet & Violet 151", num: "IR · #170/165", foil: "sir", img: `${CARD_DIR}Squirtle.MEW.170.48533.webp` },
-            { name: "Wartortle", set: "Scarlet & Violet 151", num: "IR · #171/165", foil: "sir", img: `${CARD_DIR}Wartortle.MEW.171.49500.webp` },
-            { name: "Blastoise ex", set: "Scarlet & Violet 151", num: "SIR · #200/165", foil: "sir", img: `${CARD_DIR}Blastoise-ex.MEW.200.49349.webp` }
-        ]
-    },
-    {
-        title: "Page 4 — Ascended Heroes Pikachu ex Wall",
-        cards: Array.from({ length: 9 }, (_, i) => ({
-            name: "Pikachu ex",
-            set: "Ascended Heroes",
-            num: `SIR · #276/217 (${i + 1}/9)`,
-            foil: "sir",
-            img: `${CARD_DIR}Pikachu-ex.ASC.276.60547.webp`
-        }))
     }
 ];
 
 const binderPage = document.getElementById("binderPage");
 const binderPageTitle = document.getElementById("binderPageTitle");
+const binderControls = document.getElementById("binderControls");
 const pageIndicator = document.getElementById("pageIndicator");
 const prevPageBtn = document.getElementById("prevPageBtn");
 const nextPageBtn = document.getElementById("nextPageBtn");
@@ -71,9 +43,15 @@ const inspectName = document.getElementById("inspectName");
 const inspectRarity = document.getElementById("inspectRarity");
 const closeInspectBtn = document.getElementById("closeInspectBtn");
 
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 let currentPage = 0;
 let isFlipping = false;
 let pulledSlot = null;
+
+function clamp(v, min, max) {
+    return Math.max(min, Math.min(max, v));
+}
 
 function buildCardArt(container, card) {
     container.innerHTML = "";
@@ -114,28 +92,117 @@ function buildCardArt(container, card) {
     }
 }
 
-function attachHoloPointer(target, boundsEl = target, withTilt = false) {
-    boundsEl.addEventListener("pointermove", (e) => {
-        const rect = boundsEl.getBoundingClientRect();
-        const px = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-        const py = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
-        target.style.setProperty("--mx", `${(px * 100).toFixed(1)}%`);
-        target.style.setProperty("--my", `${(py * 100).toFixed(1)}%`);
-        if (withTilt) {
-            const rotY = (px - 0.5) * 26;
-            const rotX = (0.5 - py) * 22;
-            target.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
-        }
-    });
+function createHoloController(target, boundsEl, { maxTiltX = 0, maxTiltY = 0, restOpacity = 0 } = {}) {
+    const state = {
+        px: 0.5,
+        py: 0.5,
+        op: restOpacity,
+        targetPx: 0.5,
+        targetPy: 0.5,
+        targetOp: restOpacity,
+        rafId: null
+    };
 
-    boundsEl.addEventListener("pointerleave", () => {
-        target.style.setProperty("--mx", "50%");
-        target.style.setProperty("--my", "50%");
-        if (withTilt) {
-            target.style.transform = "rotateX(0deg) rotateY(0deg)";
+    function applyStyles() {
+        const px = state.px;
+        const py = state.py;
+        const dx = px - 0.5;
+        const dy = py - 0.5;
+        const fromCenter = clamp(Math.hypot(dx * 2, dy * 2), 0, 1);
+
+        const bgx = 37 + px * 26;
+        const bgy = 33 + py * 34;
+
+        target.style.setProperty("--mx", `${(px * 100).toFixed(2)}%`);
+        target.style.setProperty("--my", `${(py * 100).toFixed(2)}%`);
+        target.style.setProperty("--bgx", `${bgx.toFixed(2)}%`);
+        target.style.setProperty("--bgy", `${bgy.toFixed(2)}%`);
+        target.style.setProperty("--from-center", fromCenter.toFixed(3));
+        target.style.setProperty("--from-left", px.toFixed(3));
+        target.style.setProperty("--from-top", py.toFixed(3));
+        target.style.setProperty("--card-opacity", state.op.toFixed(3));
+
+        if (!prefersReducedMotion && (maxTiltX || maxTiltY)) {
+            const rotY = dx * maxTiltY * 2;
+            const rotX = -dy * maxTiltX * 2;
+            target.style.setProperty("--rx", `${rotX.toFixed(2)}deg`);
+            target.style.setProperty("--ry", `${rotY.toFixed(2)}deg`);
+            target.style.setProperty("--sx", `${(-dx * 28).toFixed(1)}px`);
+            target.style.setProperty("--sy", `${(24 - dy * 22).toFixed(1)}px`);
         }
-    });
+    }
+
+    function tick() {
+        const ease = prefersReducedMotion ? 1 : 0.16;
+        state.px += (state.targetPx - state.px) * ease;
+        state.py += (state.targetPy - state.py) * ease;
+        state.op += (state.targetOp - state.op) * (prefersReducedMotion ? 1 : 0.14);
+
+        applyStyles();
+
+        const settled =
+            Math.abs(state.targetPx - state.px) < 0.001 &&
+            Math.abs(state.targetPy - state.py) < 0.001 &&
+            Math.abs(state.targetOp - state.op) < 0.002;
+
+        if (settled) {
+            state.px = state.targetPx;
+            state.py = state.targetPy;
+            state.op = state.targetOp;
+            applyStyles();
+            state.rafId = null;
+        } else {
+            state.rafId = requestAnimationFrame(tick);
+        }
+    }
+
+    function schedule() {
+        if (!state.rafId) state.rafId = requestAnimationFrame(tick);
+    }
+
+    function updateFromPointer(e) {
+        const rect = boundsEl.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        state.targetPx = clamp((e.clientX - rect.left) / rect.width, 0, 1);
+        state.targetPy = clamp((e.clientY - rect.top) / rect.height, 0, 1);
+        state.targetOp = 1;
+        schedule();
+    }
+
+    function reset(immediate = false) {
+        state.targetPx = 0.5;
+        state.targetPy = 0.5;
+        state.targetOp = restOpacity;
+        if (immediate) {
+            state.px = 0.5;
+            state.py = 0.5;
+            state.op = restOpacity;
+            if (state.rafId) {
+                cancelAnimationFrame(state.rafId);
+                state.rafId = null;
+            }
+            applyStyles();
+        } else {
+            schedule();
+        }
+    }
+
+    boundsEl.addEventListener("pointerenter", updateFromPointer);
+    boundsEl.addEventListener("pointermove", updateFromPointer);
+    boundsEl.addEventListener("pointerleave", () => reset(false));
+    boundsEl.addEventListener("pointercancel", () => reset(false));
+
+    applyStyles();
+    return { reset };
 }
+
+const inspectController = inspectCard
+    ? createHoloController(inspectCard, inspectCardWrap || inspectCard, {
+          maxTiltX: 16,
+          maxTiltY: 18,
+          restOpacity: 0.45
+      })
+    : null;
 
 function openInspect(card, slot) {
     if (!inspectOverlay || !inspectCard || !inspectArt) return;
@@ -143,10 +210,8 @@ function openInspect(card, slot) {
     pulledSlot = slot;
     if (pulledSlot) pulledSlot.classList.add("is-pulled");
 
-    inspectCard.dataset.foil = card.foil || "sir";
-    inspectCard.style.setProperty("--mx", "50%");
-    inspectCard.style.setProperty("--my", "50%");
-    inspectCard.style.transform = "rotateX(0deg) rotateY(0deg)";
+    inspectCard.dataset.foil = card.foil || "ir";
+    if (inspectController) inspectController.reset(true);
     buildCardArt(inspectArt, card);
 
     if (inspectSet) inspectSet.textContent = card.set;
@@ -172,6 +237,7 @@ function renderPage(index) {
     if (!page || !binderPage) return;
 
     if (binderPageTitle) binderPageTitle.textContent = page.title;
+    if (binderControls) binderControls.hidden = PAGES.length <= 1;
     if (pageIndicator) pageIndicator.textContent = `${index + 1} / ${PAGES.length}`;
     if (prevPageBtn) prevPageBtn.disabled = index === 0;
     if (nextPageBtn) nextPageBtn.disabled = index === PAGES.length - 1;
@@ -188,7 +254,7 @@ function renderPage(index) {
 
         const cardEl = document.createElement("div");
         cardEl.className = "tcg-card";
-        cardEl.dataset.foil = card.foil || "sir";
+        cardEl.dataset.foil = card.foil || "ir";
 
         const art = document.createElement("div");
         art.className = "tcg-card-art";
@@ -198,11 +264,13 @@ function renderPage(index) {
         holo.className = "tcg-card-holo";
         const texture = document.createElement("div");
         texture.className = "tcg-card-texture";
+        const sparkle = document.createElement("div");
+        sparkle.className = "tcg-card-sparkle";
         const glare = document.createElement("div");
         glare.className = "tcg-card-glare";
 
-        cardEl.append(art, holo, texture, glare);
-        attachHoloPointer(cardEl, slot, false);
+        cardEl.append(art, holo, texture, sparkle, glare);
+        createHoloController(cardEl, slot, { maxTiltX: 5, maxTiltY: 6, restOpacity: 0 });
         slot.appendChild(cardEl);
 
         const handleOpen = () => openInspect(card, slot);
@@ -246,7 +314,6 @@ if (prevPageBtn) prevPageBtn.addEventListener("click", () => flipToPage(currentP
 if (nextPageBtn) nextPageBtn.addEventListener("click", () => flipToPage(currentPage + 1));
 if (closeInspectBtn) closeInspectBtn.addEventListener("click", closeInspect);
 if (inspectBackdrop) inspectBackdrop.addEventListener("click", closeInspect);
-if (inspectCard) attachHoloPointer(inspectCard, inspectCardWrap || inspectCard, true);
 
 document.addEventListener("keydown", (e) => {
     const isInspectOpen = inspectOverlay && inspectOverlay.classList.contains("open");

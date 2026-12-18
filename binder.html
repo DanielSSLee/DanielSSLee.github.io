@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Pokémon TCG Binder — Seung Sik Lee</title>
     <link rel="stylesheet" href="css/style.css?v=8" />
-    <link rel="stylesheet" href="css/binder.css?v=1" />
+    <link rel="stylesheet" href="css/binder.css?v=2" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -30,12 +30,12 @@
     <main class="container binder-container">
         <div class="binder-header">
             <div>
-                <p class="eyebrow">Personal Collection · 4 Pages · 36 Cards</p>
-                <h1 class="binder-title" id="binderPageTitle">Page 1 — Mega Evolution Grails</h1>
+                <p class="eyebrow">Personal Collection · Scarlet &amp; Violet 151 · 9 Cards</p>
+                <h1 class="binder-title" id="binderPageTitle">Scarlet &amp; Violet 151 — Starter Evolution Wall</h1>
             </div>
-            <div class="binder-controls">
+            <div class="binder-controls" id="binderControls" hidden>
                 <button type="button" class="btn btn-secondary btn-sm" id="prevPageBtn">← Prev</button>
-                <span class="binder-page-indicator" id="pageIndicator">1 / 4</span>
+                <span class="binder-page-indicator" id="pageIndicator">1 / 1</span>
                 <button type="button" class="btn btn-secondary btn-sm" id="nextPageBtn">Next →</button>
             </div>
         </div>
@@ -48,7 +48,7 @@
                 <div class="binder-page" id="binderPage"></div>
             </div>
         </div>
-        <p class="binder-hint">Click any card to slide it out of the sleeve and inspect the holo foil.</p>
+        <p class="binder-hint">Hover any card for holo shine — click to slide it out of the sleeve and tilt in 3D.</p>
     </main>
 
     <!-- Slide-out 3D inspect overlay -->
@@ -60,6 +60,7 @@
                     <div class="tcg-card-art" id="inspectArt"></div>
                     <div class="tcg-card-holo"></div>
                     <div class="tcg-card-texture"></div>
+                    <div class="tcg-card-sparkle"></div>
                     <div class="tcg-card-glare"></div>
                 </div>
             </div>
@@ -72,7 +73,7 @@
         </div>
     </div>
 
-    <script src="js/binder.js?v=2"></script>
+    <script src="js/binder.js?v=3"></script>
 </body>
 
 </html>
